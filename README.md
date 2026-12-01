@@ -68,7 +68,7 @@ pico-fm-radio/
 | **3,5mm sluchátka** | 3,5mm jack | analogové audio | 1 | slouží jako anténa | N/A |
 | **nepájivé pole** | Breadboard a propojovací vodiče | N/A | 1 | propojení komponent | N/A |
 
-### Dříve zamýšlená komponenta
+### Dříve zamýšlené komponenty
 
 | Komponenta | Popis / Specifikace | Rozhraní / Protokol | Množství | Poznámky | Odkazy |
 | :--- | :--- | :--- | :--- | :--- | :--- |
