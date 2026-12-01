@@ -134,7 +134,7 @@ Vizuální zpětnou vazbu obstarává LCD displej _[`Nokia 5110`]()_ (84×48 pix
 | SDIO (SDA) | GP4 | Vnitřní lišta (GP4) | I2C datová sběrnice |
 | SCLK (SCL) | GP5 | Vnitřní lišta (GP5) | I2C hodinová sběrnice |
 | RST | GP21 | Blok **Digital** (Pin GP21) | Resetovací pin pro aktivaci I2C režimu čipu |
-| GPIO2 | GP22 | Blok **Digital** (Pin GP22) |  |
+| GPIO2 | GP22 | Blok **Digital** (Pin GP22) | Volitelný vývod / IRQ |
 
 ### _Nokia 5110 LCD_
 
