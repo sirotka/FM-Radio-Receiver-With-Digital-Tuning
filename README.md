@@ -228,7 +228,7 @@ Výstupem je výpis právě naladěné frekvence a nastavené hlasitosti.
 
 <table>
   <tr>
-    <td align="center"><b>Si4703 FM přijímač/b></td>
+    <td align="center"><b>Si4703 FM přijímač</b></td>
     <td align="center"><b>ADKeyboar v3</b></td>
     <td align="center"><b>Nokia 5110 LCD</b></td>
   </tr>
