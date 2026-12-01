@@ -86,10 +86,12 @@ Základem rádiové části je integrovaný digitální tuner _[`Si4703`](https:
 
 ### _Ladění frekvence, ovládání hlasitosti a správa předvoleb_
 Modul _[`ADKeyboard v3`](https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20PDFs/DFR0075_Web.pdf)_ sdružuje pět mikrospínačů připojených na jediný analogový vstup ADC0. Každé tlačítko aktivuje jiný odporový dělič a vytvoří na vstupu unikátní napěťovou úroveň (0–3,3 V). Software hodnoty filtruje proti zákmitu (*debouncing*) a rozděluje je do níže popsaných funkcí:
+
 #### První klávesnice
 - ***Tlačítka 1 a 2 (Volume UP a Volume DOWN)***: Slouží k přímé úpravě hlasitosti v registru tuneru s okamžitou odezvou na obrazovce.
 - ***Tlačítka 3 a 4 (Station DOWN a Station UP)***: Slouží k přeladění na nejbližší nižší, respetive vyšší, stanici.
 - ***Tlačítko 5 (Mute)***: Slouží k vypnutí a opětovnému zapnutí hlasitosti rádia.
+- 
 #### Druhá klávesnice
 - ***Tlačítka 1 a 2 (List UP a List DOWN)***: Slouží k listování v seznamu uložených stanic. Samotný posun kurzoru ještě nemění frekvenci, dokud uživatel volbu nepotvrdí.
 - ***Tlačítko 3 (Back)***: Slouží k vystoupení ze seznamu uložených stanic.
@@ -159,7 +161,7 @@ Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače
 | :--- | :--- | :--- | :--- |
 | VCC | 3V3 | Blok **Analog** (Pin GP27 / 3V3) | Napájení odporové sítě tlačítek (3,3 V) |
 | GND | GND | Blok **Analog** (Pin GP27 / GND) | Společná zem |
-| OUT (S) | GP26 | Blok **Analog** (Pin GP27 / A) | Analogový vstup ADC0 pro čtení 5 tlačítek |
+| OUT (S) | GP27 | Blok **Analog** (Pin GP27 / A) | Analogový vstup ADC0 pro čtení 5 tlačítek |
 
 
 # Softwarový popis
