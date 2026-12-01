@@ -55,7 +55,7 @@ pico-fm-radio/
 ```
 
 
-# Hardware
+# Hardwarový popis
 
 ## Komponenty
 
@@ -161,7 +161,7 @@ Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače
 | GND | GND | Blok **Analog** (Pin GP27 / GND) | Společná zem |
 | OUT (S) | GP26 | Blok **Analog** (Pin GP27 / A) | Analogový vstup ADC0 pro čtení 5 tlačítek |
 
-# Software
+# Softwarový popis
 
 
 
@@ -225,6 +225,17 @@ V prostředí Wokwi bylo vytvořeno zapojení všech používaných komponent a 
   - _[`framebuf`](https://docs.micropython.org/en/latest/library/framebuf.html)_ (grafický buffer pro LCD)
 - **Externí / převzaté knihovny:**
   - _[`si4703`](https://github.com/ryedwards/si4703RaspberryPi)_ – knihovna byla převzata a upravena pro MicroPython z výše uvedeného GitHub repozitáře
+
+
+## Instrukční návod
+
+### Popis ovládacích prvků
+
+### Video ukázka
+
+
+
+# Poster
 
 
 # Požadavky
