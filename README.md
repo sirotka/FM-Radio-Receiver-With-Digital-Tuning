@@ -234,13 +234,13 @@ Výstupem je výpis právě naladěné frekvence a nastavené hlasitosti.
   </tr>
   <tr>
     <td align="center" width="33%">
-      <video src="https://github.com/user-attachments/assets/887acb39-6471-406a-ad0c-92a11c7d2e9f" controls width="100%"></video>
+      <video src="https://github.com/user-attachments/assets/ea2ce9a2-b096-408e-8b87-1e438e2023f0" controls width="100%"></video>
     </td>
     <td align="center" width="33%">
-      <video src="https://github.com/user-attachments/assets/197c05f6-f79e-4a61-8d14-8935e7a1d36f" controls width="100%"></video>
+      <video src="https://github.com/user-attachments/assets/13a9ae38-508d-49f2-92bb-47ce1fcfc039" controls width="100%"></video>
     </td>
     <td align="center" width="33%">
-      <video src="https://github.com/user-attachments/assets/46ce9f03-cedf-4f3b-abe4-eb5022e435a6" controls width="100%"></video>
+      <video src="https://github.com/user-attachments/assets/d6dd7cca-1e51-40fd-a815-44030a28aa4a" controls width="100%"></video>
     </td>
   </tr>
 </table>
