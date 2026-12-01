@@ -164,25 +164,39 @@ Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače
 
 # Softwarový popis
 
-Firmware digitálního FM přijímače je naprogramován v jazyce **MicroPython** (verze `v1.28.0`) s důrazem na modularitu, přehlednost a okamžitou odezvu na uživatelské podněty v reálném čase. Architektura softwaru striktně odděluje obsluhu hardwarových ovladačů, aplikační logiku a vykreslování uživatelského rozhraní, což odpovídá standardům pro tvorbu udržovatelných vestavěných systémů.
+Firmware digitálního FM přijímače je naprogramován v jazyce **MicroPython** s důrazem na modularitu, přehlednost a okamžitou odezvu na uživatelské podněty v reálném čase. Architektura softwaru striktně odděluje obsluhu hardwarových ovladačů, aplikační logiku a vykreslování uživatelského rozhraní, což zajišťuje vysokou stabilitu a udržovatelnost celého systému.
 
 ## Struktura modulů
 
 Zdrojový kód je rozdělen do několika samostatných souborů v kořenovém adresaři projektu:
 
-- **`main.py`** – Hlavní aplikační skript. Obsahuje inicializaci periferií, stavový stroj uživatelského rozhraní (`ui_state`), hlavní smyčku a logiku pro zpracování vstupů z odporových klávesnic.
-- **`nokia5110.py`** – Ovladač grafického LCD displeje Nokia 5110 (PCD8544). Zajišťuje nízkoúrovňovou komunikaci přes SPI, práci s grafickým bufferem (`framebuf`) a vykreslovací funkce pro hlavní obrazovku, obrazovku hlasitosti a menu předvoleb.
-- **`adkeyboard.py`** – Modul pro zpracování odporových klávesnic ADKeyboard v3 připojených na analogové vstupy (ADC). Třída `ADKeyboard` čte surové hodnoty z ADC (`read_u16()`), vyhodnocuje prahové napěťové úrovně a zajišťuje spolehlivou detekci stisknutých tlačítek (`1–5`).
-- **`si4703Library.py`** – Knihovna pro obousměrnou I2C komunikaci s FM tunerem Si4703. Zajišťuje nastavení frekvence, digitální regulaci hlasitosti (0–15), ovládání režimu MUTE, vypínání a dekódování RDS dat (Radio Data System).
+- **`main.py`** – Hlavní aplikační skript. Obsahuje inicializaci periferií, správu předvoleb stanic, hlavní obslužnou smyčku (`while True`) a logiku zpracování povidů z obou klávesnic.
+- **`nokia5110.py`** – Ovladač grafického LCD displeje Nokia 5110 (PCD8544). Zajišťuje SPI komunikaci, správu grafického bufferu (`framebuf`) a vykreslování hlavního rozhraní včetně stavových řádků, frekvence, názvu stanice v inverzním rámečku a dynamického ukazatele hlasitosti.
+- **`adkeyboard.py`** – Modul pro obsluhu odporových klávesnic ADKeyboard v3 připojených na analogové vstupy (ADC). Třída `ADKeyboard` čte surové hodnoty z ADC (`read_u16()`) a pomocí prahových napěťových úrovní spolehlivě detekuje stisk konkrétního tlačítka (`1–5`).
+- **`si4703Library.py`** – Knihovna pro obousměrnou I2C komunikaci s FM tunerem Si4703. Zajišťuje kompletní inicializaci čipu, ladění frekvence, digitální regulaci hlasitosti v rozsahu 0–15, ovládání režimu MUTE a dekódování RDS dat (Radio Data System) pro získání názvů stanic.
 
-## Hlavní smyčka a logika řízení
+## Architektura ovládání a klávesnice
 
-Program běží v neblokující hlavní smyčce (`while True`), která v každém cyklu s periodou 10 ms vyhodnocuje stav systému:
+Namísto původně zamýšleného rotačního enkodéru využívá systém dvě odporové klávesnice ADKeyboard v3 napojené na ADC vstupy Raspberry Pi Pico W:
 
-1. **Ovládací klávesnice (ADKeyboard):** Namísto původně zamýšleného rotačního enkodéru využívá systém dvě odporové klávesnice ADKeyboard v3 připojené na ADC vstupy. Třída `ADKeyboard` vyhodnocuje konkrétní napěťové rozsahy na analogovém vstupu a vrací identifikátor stisknutého tlačítka. První klávesnice obsluhuje základní funkce (hlasitost, ladění/předvolby), zatímco druhá klávesnice rozšiřuje možnosti ovládání a správu předvoleb.
-2. **Ošetření vstupů:** Čtení hodnot probíhá přes ADC převodník s prahovým vyhodnocením pro jednotlivá tlačítka (`1–5`), což zajišťuje spolehlivou detekci povelů bez chybových stisků.
-3. **Časovače a timeouty:** Pro zajištění komfortní obsluhy využívá systém měření času pomocí funkcí `ticks_ms()`. Pokud se uživatel nachází v dočasném zobrazení hlasitosti nebo v menu předvoleb a neprovede žádnou akci, po uplynutí 2 sekund (*timeout*) se systém automaticky vrátí na hlavní obrazovku.
-4. **RDS Polling:** V hlavním režimu probíhá v pravidelných intervalech (~400 ms) periodické čtení RDS dat z tuneru Si4703, což umožňuje dynamické načítání a zobrazení názvu vysílající stanice přímo na displeji.
+- **Klávesnice 1 (`ADC0` / pin `GP26`)**: Obsluhuje primární funkce pro každodenní poslech:
+  - Tlačítka **Volume UP** / **Volume DOWN** pro úpravu hlasitosti.
+  - Tlačítka **Station UP** / **Station DOWN** pro vyhledávání a ladění stanic (`si4703SeekUp` / `si4703SeekDown`).
+  - Tlačítko **MUTE** pro okamžité ztlumení či obnovení zvuku.
+  - 
+- **Klávesnice 2 (`ADC1` / pin `GP27`)**: Služby pro správu předvoleb a navigaci v seznamu:
+  - Tlačítka **List UP** / **List DOWN** pro procházení uložených stanic.
+  - Tlačítko **Save** pro uložení aktuálně naladěné stanice do paměti.
+  - Tlačítko **Choose** pro potvrzení a přeladění na vybranou předvolbu.
+  - Tlačítko **Back** pro opuštění menu předvoleb.
+
+## Hlavní smyčka a časování
+
+Program běží v optimalizované neblokující smyčce s periodou hlavního cyklu 50 ms (`time.sleep(0.05)`):
+
+1. **Čtení vstupů a RDS:** Vstupy z klávesnic jsou vyhodnocovány s intervalem ošetření akcí (`keyPressInterval = 200 ms`). V hlavním režimu probíhá periodické dotazování RDS dat každých 150 ms (`rdsPollInterval_ms = 150`) pomocí funkce `si4703PollStationName()`, což umožňuje plynulou aktualizaci názvu stanice na displeji.
+2. **Správa předvoleb:** Seznam stanic (`stations`) je dynamicky udržován a automaticky řazen vzestupně podle frekvence. Výchozí paměť obsahuje přednastavené stanice (např. KISS na 88.3 MHz a EVROPA 2 na 105.5 MHz).
+3. **Vizuální zpětná vazba:** Displej Nokia 5110 okamžitě reaguje na změny stavu, přičemž stav FM modulu, aktuální frekvence, síť předvoleb a indikátor hlasitosti (či nápis `MUTE`) jsou přehledně vykreslovány v grafických blocích.
 
 
 ## Testování
