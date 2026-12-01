@@ -172,8 +172,8 @@ Firmware digitálního FM přijímače je naprogramován v jazyce **MicroPython*
 
 Zdrojový kód je rozdělen do několika samostatných souborů v kořenovém adresaři projektu:
 
-- **`main.py`** – Hlavní aplikační skript. Obsahuje inicializaci periferií, správu předvoleb stanic, hlavní obslužnou smyčku (`while True`) a logiku zpracování povidů z obou klávesnic.
-- **`nokia5110.py`** – Ovladač grafického LCD displeje Nokia 5110 (PCD8544). Zajišťuje SPI komunikaci, správu grafického bufferu (`framebuf`) a vykreslování hlavního rozhraní včetně stavových řádků, frekvence, názvu stanice v inverzním rámečku a dynamického ukazatele hlasitosti.
+- **`main.py`** – Hlavní aplikační skript. Obsahuje inicializaci periferií, správu předvoleb stanic, hlavní obslužnou smyčku (`while True`) a logiku zpracování pokynů z obou klávesnic.
+- **`nokia5110.py`** – Ovladač grafického LCD displeje Nokia 5110. Zajišťuje SPI komunikaci, správu grafického bufferu (`framebuf`) a vykreslování hlavního rozhraní včetně stavových řádků, frekvence, názvu stanice v inverzním rámečku a dynamického ukazatele hlasitosti.
 - **`adkeyboard.py`** – Modul pro obsluhu odporových klávesnic ADKeyboard v3 připojených na analogové vstupy (ADC). Třída `ADKeyboard` čte surové hodnoty z ADC (`read_u16()`) a pomocí prahových napěťových úrovní spolehlivě detekuje stisk konkrétního tlačítka (`1–5`).
 - **`si4703Library.py`** – Knihovna pro obousměrnou I2C komunikaci s FM tunerem Si4703. Zajišťuje kompletní inicializaci čipu, ladění frekvence, digitální regulaci hlasitosti v rozsahu 0–15, ovládání režimu MUTE a dekódování RDS dat (Radio Data System) pro získání názvů stanic.
 
