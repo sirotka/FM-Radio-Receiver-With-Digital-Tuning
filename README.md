@@ -296,8 +296,6 @@ Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výc
 - **Tlačítko Back:** Slouží k opuštění režimu procházení seznamu stanic a návratu do výchozího zobrazení.
 
 
-### Popis ovládacích prvků
-
 ### Video ukázka
 
 
