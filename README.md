@@ -226,20 +226,21 @@ Výstupem je výpis právě naladěné frekvence a nastavené hlasitosti.
 
 ### Individuální testování komponent
 
-### Individual Components Testing
-
-
 <table>
   <tr>
     <td align="center"><b>Si4703 FM přijímač/b></td>
-    <td align="center"><b>KY-040 Tlačítka</b></td>
+    <td align="center"><b>ADKeyboar v3</b></td>
+    <td align="center"><b>Nokia 5110 LCD</b></td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <video src="https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/raw/main/images/videos/VID_20261125_162413.mp4" controls width="100%"></video>
+      <video src="https://github.com/user-attachments/assets/887acb39-6471-406a-ad0c-92a11c7d2e9f" controls width="100%"></video>
     </td>
     <td align="center" width="33%">
-      <video src="https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/raw/main/images/videos/VID_20261125_174642.mp4" controls width="100%"></video>
+      <video src="https://github.com/user-attachments/assets/197c05f6-f79e-4a61-8d14-8935e7a1d36f" controls width="100%"></video>
+    </td>
+    <td align="center" width="33%">
+      <video src="https://github.com/user-attachments/assets/46ce9f03-cedf-4f3b-abe4-eb5022e435a6" controls width="100%"></video>
     </td>
   </tr>
 </table>
