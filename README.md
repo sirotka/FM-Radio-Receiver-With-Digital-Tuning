@@ -145,7 +145,7 @@ Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače
 | RST | GP20 | Blok **Digital** (Pin GP20) | Hardwarový reset displeje |
 | BL (LIGHT) | 3V3 | Blok **Digital** (Pin GP20 / 3V3) | Podsvícení displeje (připojeno na 3,3 V) |
 
-### _ADKeyboard v3_ (první)
+### _ADKeyboard v3_ (první deska)
 
 | Pin komponenty | Pico Pin Name | Blok / Konektor na desce | Funkce / Popis zapojení |
 | :--- | :--- | :--- | :--- |
@@ -153,7 +153,7 @@ Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače
 | GND | GND | Blok **Analog** (Pin GP26 / GND) | Společná zem |
 | OUT (S) | GP26 | Blok **Analog** (Pin GP26 / A) | Analogový vstup ADC0 pro čtení 5 tlačítek |
 
-### _ADKeyboard v3_ (druhá)
+### _ADKeyboard v3_ (druhá deska)
 
 | Pin komponenty | Pico Pin Name | Blok / Konektor na desce | Funkce / Popis zapojení |
 | :--- | :--- | :--- | :--- |
