@@ -57,6 +57,22 @@ pico-fm-radio/
 
 # Hardwarový popis
 
+Zařízení bylo oživeno a testováno na rozšiřující desce **DFRobot Pico Gravity Board** osazené mikrokontrolérem **Raspberry Pi Pico W**. Tato deska obsahuje mimo jiné analogové vstupy a pinové lišty, které byly využity pro připojení periferií. Hlavními periferiemi jsou digitální FM tuner **Si4703** pro příjem rádiového signálu a grafický LCD displej **Nokia 5110** zajišťující vizuální zpětnou vazbu. Další zařízení byla připojena na analogové vstupy – konkrétně dvě klávesnice **ADKeyboard v3** (připojené na `ADC0` a `ADC1`), které slouží jako ovládací prvky pro regulaci hlasitosti, ladění stanic a správu předvoleb. Jako výstupní audio prvek a současně vestavěná anténa slouží sluchátka připojená přes **3,5mm jack**.
+
+
+## Schémata
+
+### Blokové  schéma
+
+Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače a použitá rozhraní I²C, SPI, GPIO a ADC.
+
+![Blokové schéma FM přijímače](images/blockdiagram.png)
+
+### Schéma zapojení
+
+![Schéma zapojení](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Sch%C3%A9ma%20zapojen%C3%AD.png)
+
+
 ## Komponenty
 
 | Komponenta | Popis / Specifikace | Rozhraní / Protokol | Množství | Poznámky | Odkazy |
@@ -105,20 +121,6 @@ Vizuální zpětnou vazbu obstarává LCD displej _[`Nokia 5110`]()_ (84×48 pix
 - ***Identifikace stanice (RDS / Paměť)***: Vyhrazený řádek pro název stanice načtený z RDS nebo z uložených předvoleb.
 - ***Indikátor hlasitosti***: Grafický či číselný ukazatel (0–15) reagující na stisk tlačítek hlasitosti.
 - ***Seznam předvoleb (Preset List)***: Spodní část obrazovky určená k procházení uložených stanic pomocí kurzoru ovládaného tlačítky.
-
-
-
-## Schémata
-
-### Blokové  schéma
-
-Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače a použitá rozhraní I²C, SPI, GPIO a ADC.
-
-![Blokové schéma FM přijímače](images/blockdiagram.png)
-
-### Schéma zapojení
-
-![Schéma zapojení](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Sch%C3%A9ma%20zapojen%C3%AD.png)
 
 
 ## Tabulka mapování hardwarových pinů 
