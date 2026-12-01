@@ -228,9 +228,6 @@ Výstupem je výpis právě naladěné frekvence a nastavené hlasitosti.
 
 ### Individual Components Testing
 
-| Si4703 Tuner | Nokia 5110 LCD | ADKeyboard |
-| :---: | :---: | :---: |
-| https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/raw/main/images/videos/VID_20261125_162413.mp4 | https://github.com | https://github.com |
 
 <table>
   <tr>
