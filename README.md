@@ -264,6 +264,33 @@ V prostředí Wokwi bylo vytvořeno zapojení všech používaných komponent a 
 
 ## Instrukční návod
 
+### Popis částí
+
+Fyzické rozhraní digitálního FM přijímače využívá několik základních prvků:
+
+- **LCD displej Nokia 5110 (84×48 pixelů):** Slouží k přehlednému zobrazení aktuálního stavu FM modulu, právě naladěné frekvence v MHz, názvu stanice (získaného přes RDS nebo ze seznamu předvoleb), stavu hlasitosti či indikace MUTE.
+- **Dvě odporové klávesnice ADKeyboard v3 (10 tlačítek celkem):** Slouží k plynulé navigaci, ovládání hlasitosti, ladění stanic a správě uložených předvoleb.
+- **Raspberry Pi Pico W:** Řídicí mikrokontrolér obstarávající logiku, komunikaci s tunerem, obsluhu periferií a neblokující časování.
+- **3,5mm jack se sluchátky:** Slouží jako audio výstup a současně jako vestavěná anténa pro příjem FM signálu.
+
+### Popis ovládacích prvků
+
+Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výchozí frekvence a hlasitost. Chod zařízení řídí dvě klávesnice připojené na analogové vstupy (`ADC0` a `ADC1`). První klávesnice obstarává běžný poslech a ladění, zatímco druhá spravuje seznam uložených předvoleb.
+
+### Ovládání a funkce tlačítek
+
+#### Klávesnice 1 (Primární ovládání – `ADC0` / pin `GP26`)
+- **Tlačítka Volume UP / Volume DOWN:** Slouží k postupné regulaci hlasitosti v rozsahu 0–15 s okamžitou vizuální odezvou na displeji (sloupcový graf / číselný údaj). Stiskem tlačítek hlasitosti se zároveň automaticky ruší režim `MUTE`.
+- **Tlačítka Station UP / Station DOWN:** Slouží k automatickému vyhledávání a ladění stanic (`Seek Up` / `Seek Down`) v celém FM pásmu.
+- **Tlačítko Mute:** Slouží k okamžitému ztlumení audia (nastavení hlasitosti na 0) nebo jeho obnovení na původní hodnotu.
+
+#### Klávesnice 2 (Správa předvoleb – `ADC1` / pin `GP27`)
+- **Tlačítka List UP / List DOWN:** Slouží k procházení (listování) v seznamu uložených stanic (`stations`) bez okamžitého přeladění.
+- **Tlačítko Save:** Uloží aktuálně naladěnou stanici a její název do paměti přístroje (automaticky se řadí vzestupně podle frekvence).
+- **Tlačítko Choose:** Potvrdí a provede okamžité přeladění rádia na vybranou stanici ze seznamu předvoleb.
+- **Tlačítko Back:** Slouží k opuštění režimu procházení seznamu stanic a návratu do výchozího zobrazení.
+
+
 ### Popis ovládacích prvků
 
 ### Video ukázka
