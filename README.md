@@ -163,6 +163,26 @@ Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače
 
 # Softwarový popis
 
+Firmware digitálního FM přijímače je naprogramován v jazyce **MicroPython** (verze `v1.28.0`) s důrazem na modularitu, přehlednost a okamžitou odezvu na uživatelské podněty v reálném čase. Architektura softwaru striktně odděluje obsluhu hardwarových ovladačů, aplikační logiku a vykreslování uživatelského rozhraní, což odpovídá standardům pro tvorbu udržovatelných vestavěných systémů.
+
+## Struktura modulů
+
+Zdrojový kód je rozdělen do několika samostatných souborů v kořenovém adresaři projektu:
+
+- **`main.py`** – Hlavní aplikační skript. Obsahuje inicializaci periferií, stavový stroj uživatelského rozhraní (`ui_state`), hlavní smyčku a logiku pro zpracování vstupů z enkodéru a tlačítek.
+- **`nokia5110.py`** – Ovladač grafického LCD displeje Nokia 5110 (PCD8544). Zajišťuje nízkoúrovňovou komunikaci přes SPI, práci s grafickým bufferem (`framebuf`) a vykreslovací funkce pro hlavní obrazovku, obrazovku hlasitosti a menu předvoleb.
+- **`encoder.py`** – Modul obsluhy rotačního enkodéru KY-040, detekce směru otáčení a stisků vestavěného tlačítka.
+- **`adkeyboard.py`** – Modul pro zpracování odporové klávesnice ADKeyboard v3 připojené na analogový vstup ADC0 (`GP26`), který převádí napěťové úrovně na povely tlačítek (`VOL+`, `VOL-`, `UP`, `DOWN`, `OK`).
+- **`si4703Library.py`** – Knihovna pro obousměrnou I2C komunikaci s FM tunerem Si4703. Zajišťuje nastavení frekvence, digitální regulaci hlasitosti (0–15), ovládání režimu MUTE, vypínání a dekódování RDS dat (Radio Data System).
+
+## Hlavní smyčka a logika řízení
+
+Program běží v neblokující hlavní smyčce (`while True`), která v každém cyklu s periodou 10 ms vyhodnocuje stav systému:
+
+1. **Rotační enkodér:** Při pootočení hřídele v hlavním stavu (`MAIN`) dochází k manuálnímu ladění frekvence s krokem 0,1 MHz v rozsahu 87,5–108,0 MHz. Pokud frekvence odpovídá některé z uložených předvoleb, software automaticky detekuje a zobrazí název stanice, jinak indikuje stav `"MANUAL"`. Stisk tlačítka enkodéru přepíná stav tlumení zvuku (*MUTE*).
+2. **ADKeyboard klávesnice:** Umožňuje uživateli ovládat hlasitost (`VOL+` / `VOL-`), čímž se aplikace přepne do dočasného stavu zobrazení úrovně hlasitosti. Tlačítka `UP` a `DOWN` slouží k otevření a listování v menu předvoleb, přičemž volba se potvrzuje tlačítkem `OK`.
+3. **Časovače a timeouty:** Pro zajištění komfortní obsluhy využívá systém měření času pomocí funkcí `ticks_ms()` a `ticks_diff()`. Pokud se uživatel nachází v dočasném zobrazení hlasitosti nebo v menu předvoleb a neprovede žádnou akci, po uplynutí 2 sekund (*timeout*) se systém automaticky vrátí na hlavní obrazovku.
+4. **RDS Polling:** V hlavním režimu probíhá v pravidelných intervalech (~400 ms) periodické čtení RDS dat z tuneru Si4703, což umožňuje dynamické načítání a zobrazení názvu vysílající stanice přímo na displeji.
 
 
 ## Testování
