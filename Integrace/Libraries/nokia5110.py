@@ -142,4 +142,3 @@ def draw_radio_screen(
         )
 
     lcd.show()
-
