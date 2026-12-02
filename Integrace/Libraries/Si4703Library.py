@@ -304,4 +304,3 @@ class si4703Radio:
             if reg_index == 0x10:
                 reg_index = 0
    
-
