@@ -162,9 +162,11 @@ Vizuální zpětnou vazbu obstarává LCD displej _[`Nokia 5110`]()_ (84×48 pix
 
 | Funkce tlačítka | Pico Pin Name | Blok / Konektor na desce | Funkce / Popis zapojení |
 | :--- | :--- | :--- | :--- |
-| VCC | 3V3 | Blok **Analog** (Pin GP27 / 3V3) | Napájení odporové sítě tlačítek (3,3 V) |
-| GND | GND | Blok **Analog** (Pin GP27 / GND) | Společná zem |
-| List UP | GP27 | Blok **Analog** (Pin GP27 / A) | Analogový vstup ADC0 pro čtení 5 tlačítek |
+| List UP | GP3 | Blok **Digital** (Pin GP3 / D) | Digitální vstup pro detekci stisku |
+| List DOWN | GP12 | Blok **Digital** (Pin GP12 / D) | Digitální vstup pro detekci stisku |
+| Choose | GP15 | Blok **Digital** (Pin GP15 / D) | Digitální vstup pro detekci stisku |
+| Save | GP14 | Blok **Digital** (Pin GP14 / D) | Digitální vstup pro detekci stisku |
+| Back | GP13 | Blok **Digital** (Pin GP13 / D) | Digitální vstup pro detekci stisku |
 
 
 # Softwarový popis
