@@ -81,7 +81,7 @@ Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače
 | **FM modul** | Si4703 FM Tuner | I2C + 3,5mm Jack | 1 | součástí je zesilovač/ anténa pro sluchátka|  _[`Datasheet`](https://cdn.sparkfun.com/assets/learn_tutorials/2/7/4/Si4703_datasheet.pdf)_ |
 | **Displej** | Nokia 5110 Display (PCD8544) | SPI (84x48 Graphic LCD) | 1 | podsvícený grafický LCD | _[`Datasheet`](https://cdn.sparkfun.com/assets/b/1/b/e/f/Nokia5110.pdf)_ |
 | **Klávesnice** | ADKeyboard v3 | pasivní analogový obvod (odporový dělič napětí) | 1 | obsahuje pull-up rezistory | _[`Datasheet`](https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20PDFs/DFR0075_Web.pdf)_ |
-| **Tlačítka** |  | pasivní analogový obvod | 5 |  |  |
+| **Tlačítka** |  | pasivní analogový obvod | 5 | Nahrazuje 2. klávesnici kvůli jejich nedostatku | N/A |
 | **3,5mm sluchátka** | 3,5mm jack | analogové audio | 1 | slouží jako anténa | N/A |
 | **Nepájivé pole** | Breadboard a propojovací vodiče | N/A | 1 | propojení komponent | N/A |
 
