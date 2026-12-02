@@ -189,12 +189,12 @@ Zdrojový kód je rozdělen do několika samostatných souborů v kořenovém ad
 
 Namísto původně zamýšleného rotačního enkodéru využívá systém dvě odporové klávesnice ADKeyboard v3 napojené na ADC vstupy Raspberry Pi Pico W:
 
-- **Klávesnice 1 (`ADC0` / pin `GP26`)** => Obsluhuje primární funkce pro každodenní poslech:
+- **Klávesnice 1** => Obsluhuje primární funkce pro každodenní poslech:
   - Tlačítka **Volume UP** / **Volume DOWN** pro úpravu hlasitosti.
   - Tlačítka **Station UP** / **Station DOWN** pro vyhledávání a ladění stanic (`si4703SeekUp` / `si4703SeekDown`).
   - Tlačítko **MUTE** pro okamžité ztlumení či obnovení zvuku.
   - 
-- **Klávesnice 2 (`ADC1` / pin `GP27`)** => Služby pro správu předvoleb a navigaci v seznamu:
+- **Samostatná tlačítka** => Služby pro správu předvoleb a navigaci v seznamu:
   - Tlačítka **List UP** / **List DOWN** pro procházení uložených stanic.
   - Tlačítko **Save** pro uložení aktuálně naladěné stanice do paměti.
   - Tlačítko **Choose** pro potvrzení a přeladění na vybranou předvolbu.
