@@ -302,8 +302,8 @@ Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výc
 
 
 ### Video ukázka
-_[`Česky`](https://youtu.be/LVZH6REYgMs)_
-_[`Rusky`](https://youtu.be/ILbMItslnFw)_
+_[`Česky`](https://youtu.be/ILbMItslnFw)_
+_[`Rusky`](https://youtu.be/LVZH6REYgMs)_
 
 # Poster
 
