@@ -6,7 +6,7 @@ from nokia5110 import Nokia5110, draw_radio_screen
 from Si4703Library import si4703Radio
 
 
-# Display
+# Set SPi of display
 spi = SPI(
     0,
     baudrate=1_000_000,
@@ -15,7 +15,7 @@ spi = SPI(
     sck=Pin(18),
     mosi=Pin(19)
 )
-
+#Set Pins of display
 lcd = Nokia5110(
     spi,
     Pin(17, Pin.OUT),
@@ -26,7 +26,7 @@ lcd = Nokia5110(
 
 # ADKeyboard
 keyboard1 = ADKeyboard(adc_pin=26)
-#keyboard2 = ADKeyboard(adc_pin=27)
+
 
 # FM modul
 # Parametry: (i2c_objekt, i2c_adresa, reset_pin, irq_pin)
@@ -37,6 +37,8 @@ frequency = 995
 volume = 10
 muted = False
 station = "MANUAL"
+
+#Vnitrni promenne
 lastKeyPress = time.ticks_ms()
 keyPressInterval = 200
 lastRdsCheck = time.ticks_ms()
@@ -48,10 +50,11 @@ stations = []  # prázdný list na začátku
 def add_station(name, freq):
     stations.append((name, freq))  # přidá dvojici (název, frekvence) na konec
     stations.sort(key=lambda x: x[1]) #srovnání podle od nejnižší frekvence k nejvyšší
-    
+# pridani defaultnich stanic do seznamu
 add_station("KISS", 883)
 add_station("EVROPA 2", 1055)
 
+#piny tlacitek
 PINS = [3, 12, 15, 14, 13]
 tlacitka = [Pin(pin, Pin.IN, Pin.PULL_UP) for pin in PINS]
 
@@ -64,7 +67,7 @@ def precti_tlacitka():
 
 keyList = [
     [None, "volumeUp", "volumeDown", "stationDown", "stationUp", "mute"], # keyboard 1
-    [None, "listUp", "listDown", "back", "save", "choose"]               # keyboard 2
+    [None, "listUp", "listDown", "back", "save", "choose"]               # tlacitka
 ]
 
 # Vrátí stisknutou klávesu nebo None
@@ -157,7 +160,6 @@ def update_display(updateData = True):
         muted=muted
     )
 def radioControlByKeyboard(key):
-    # Volume +
     global muted
     global lastVolume
     global station
@@ -187,7 +189,7 @@ def radioControlByKeyboard(key):
         radio.si4703SeekDown()
         update_display()
 
-                
+    #mute/unmute radio   
     elif key == "mute":
 
         muted = not muted
@@ -198,24 +200,24 @@ def radioControlByKeyboard(key):
             radio.si4703SetVolume(lastVolume)
         update_display(updateData=False)
         print("Muted: ",muted)
-                    
+    #prochazeni listu ulozenych stanic nahoru         
     if key == "listUp":
         listIsActive =True
         station, frequency = next_station(frequency, station, "up")
         update_display(updateData = False)
-        
+    #prochazeni listu ulozenych stanic dolu     
     elif key == "listDown":
         listIsActive =True
         station, frequency = next_station(frequency, station, "down")
         update_display(updateData = False)
-    
+    #vraceni se z listu
     elif key == "back":
         listIsActive = False
         update_display()  
-                    
+    #ulozeni nove stanice            
     elif key == "save":
         save_station(station, frequency)
-                    
+    #vybrani stanice z listu               
     elif key == "choose":
         radio.si4703SetChannel(frequency)
         listIsActive = False
@@ -266,11 +268,12 @@ try:
         time.sleep(0.05)
         currentTime = time.ticks_ms()
         
+        #Obnovovani displeje
         if (time.ticks_diff(currentTime, lastRdsCheck) >= rdsPollInterval_ms) and listIsActive == False:
             lastRdsCheck = currentTime
             update_display(updateData=True)
                 
-        # ADKeyboard        
+        # reakce na stisknute tlacitka       
         if time.ticks_diff(currentTime, lastKeyPress) >= keyPressInterval:
             lastKeyPress = currentTime
             radioControlByKeyboard(getKey())
