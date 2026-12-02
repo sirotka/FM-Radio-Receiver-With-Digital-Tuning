@@ -15,7 +15,7 @@ class ADKeyboard:
 
     def read_key(self):
         value = self.read_raw()
-        print(value)
+
 
         if value < 51000:
             return 1
@@ -38,6 +38,3 @@ class ADKeyboard:
     def was_pressed(self, debounce_ms=20):
         key = self.read_key()
         return key
-
-
-
