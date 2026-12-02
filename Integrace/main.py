@@ -26,7 +26,7 @@ lcd = Nokia5110(
 
 # ADKeyboard
 keyboard1 = ADKeyboard(adc_pin=26)
-keyboard2 = ADKeyboard(adc_pin=27)
+#keyboard2 = ADKeyboard(adc_pin=27)
 
 # FM modul
 # Parametry: (i2c_objekt, i2c_adresa, reset_pin, irq_pin)
@@ -42,6 +42,7 @@ keyPressInterval = 200
 lastRdsCheck = time.ticks_ms()
 rdsPollInterval_ms = 150
 listIsActive = False
+LastVolume = 5
 
 stations = []  # prázdný list na začátku
 def add_station(name, freq):
@@ -51,16 +52,26 @@ def add_station(name, freq):
 add_station("KISS", 883)
 add_station("EVROPA 2", 1055)
 
+PINS = [3, 12, 15, 14, 13]
+tlacitka = [Pin(pin, Pin.IN, Pin.PULL_UP) for pin in PINS]
+
+def precti_tlacitka():
+    # Projede tlačítka; pokud je některé stisknuté (value() == 0), vrátí jeho pořadí 1 až 5
+    for i, t in enumerate(tlacitka):
+        if not t.value():
+            return i + 1
+    return 0  # Žádné tlačítko není stisknuté
 
 keyList = [
-    [None, "volumeUp", "volumeDown", "stationDown", "stationUp", "mute"],#keyboard 1
-    [None, "listUp", "listDown", "back", "save", "choose"]] #keyboard 2
+    [None, "volumeUp", "volumeDown", "stationDown", "stationUp", "mute"], # keyboard 1
+    [None, "listUp", "listDown", "back", "save", "choose"]               # keyboard 2
+]
 
-#vrátí stisklou klávesu nebo "None"
+# Vrátí stisknutou klávesu nebo None
 def getKey():
     key = keyList[0][keyboard1.was_pressed()]
-    if key == None:
-        key = keyList[1][keyboard2.was_pressed()]
+    if key is None:
+        key = keyList[1][precti_tlacitka()]
     return key
 
 FM_MIN = 875   # 87.5 MHz (nebo 87.5, pokud používáte float)
@@ -97,23 +108,23 @@ def next_station(current_freq, current_station, direction):
 
 def save_station(name, freq):
     global stations
-
-    # Pojistka proti uložení mimo rozsah FM pásma
-    if not (FM_MIN <= freq <= FM_MAX):
-        return False
-
+    
     # Ošetření prázdného/chybějícího názvu
-    clean_name = name if name else "MANUAL"
+    clean_name = name if name and name != "MANUAL" else f"{freq/10.0:.1f} MHz"
 
-    for i, (_, existing_freq) in enumerate(stations):
+    # Projdeme existující stanice a zkontrolujeme, zda už tato frekvence v seznamu není
+    for i, (existing_name, existing_freq) in enumerate(stations):
         if existing_freq == freq:
-            # Stanice se stejnou frekvencí už existuje -> přepíšeme ji
+            # Stanice se stejnou frekvencí už existuje -> přepíšeme její název
             stations[i] = (clean_name, freq)
+            print(f"Aktualizována stanice: {clean_name} ({freq/10.0} MHz)")
             return True
 
-    # Jinak přidáme novou stanici
+    # Jinak přidáme novou stanici a seřadíme seznam
     stations.append((clean_name, freq))
-    return True  
+    stations.sort(key=lambda x: x[1])  # Seřadit od nejnižší frekvence k nejvyšší
+    print(f"Uložena nová stanice: {clean_name} ({freq/10.0} MHz)")
+    return True
 
 #Zjistí název stanice pomocí RDS, pokud nezjistí, tak vrátí název původní stanice
 def getStation(oldStation):
@@ -126,7 +137,7 @@ def getStation(oldStation):
 #Updatuje hodnoty globálních proměnných
 def UpdateData():
     global frequency
-    frequency=radio.si4703GetChannel() / 10.0
+    frequency=radio.si4703GetChannel() 
     global station
     station = getStation(station)
     global volume
@@ -139,7 +150,7 @@ def update_display(updateData = True):
         UpdateData()
     draw_radio_screen(
         lcd,
-        freq=frequency,
+        freq=frequency/10.0,
         station=station,
         volume=volume,
         si4703_ok=True,
@@ -147,6 +158,11 @@ def update_display(updateData = True):
     )
 def radioControlByKeyboard(key):
     # Volume +
+    global muted
+    global lastVolume
+    global station
+    global frequency
+    global listIsActive
     if key == "volumeUp":
         muted = False
         radio.si4703SetVolume(volume + 1)
@@ -164,20 +180,22 @@ def radioControlByKeyboard(key):
     elif key == "stationUp":
         radio.si4703SeekUp()
         update_display()
-        print("Selected: ",station)
+
                     
     # tune frequency down
     elif key == "stationDown":
         radio.si4703SeekDown()
         update_display()
-        print("Selected: ",station)
+
                 
     elif key == "mute":
+
         muted = not muted
         if muted:
+            lastVolume = radio.si4703GetVolume()
             radio.si4703SetVolume(0)
         else:
-            radio.si4703SetVolume(volume)
+            radio.si4703SetVolume(lastVolume)
         update_display(updateData=False)
         print("Muted: ",muted)
                     
@@ -221,21 +239,21 @@ except Exception as error:
         error
     )
     
-print()
-print("            Keyboard 26                           Keyboard 27          ")
-print("   ________            ________          ________            ________  ")
-print("  /        \          /        \        /        \          /        \ ")
-print(" |  Volume  |        | Station  |      |   List   |        |   Save   |")
-print(" |    UP    |        |    UP    |      |    UP    |        |          |")
-print("  \________/ ________ \________/        \________/ ________ \________/ ")
-print("            /        \                            /        \           ")
-print("           |   Mute   |                          |  Choose  |          ")
-print("           |          |                          |          |          ")
-print("   ________ \________/ ________          ________ \________/ ________  ")
-print("  /        \          /        \        /        \          /        \ ")
-print(" |  Volume  |        | Station  |      |   List   |        |   Back   |")
-print(" |   DOWN   |        |   DOWN   |      |   DOWN   |        |          |")
-print("  \________/          \________/        \________/          \________/ ")
+print()                                                        
+print("            Keyboard                                           Buttons                            ")
+print("   ________            ________                                                                   ")
+print("  /        \          /        \                                                                  ")
+print(" |  Volume  |        | Station  |                                                                 ")
+print(" |    UP    |        |    UP    |                                                                 ")
+print("  \________/ ________ \________/    ________     ________     ________     ________     ________  ")
+print("            /        \             /        \   /        \   /        \   /        \   /        \ ")
+print("           |   Mute   |           |   List   | |   List   | |  Choose  | |   Save   | |   Back   |")
+print("           |          |           |    UP    | |   DOWN   | |          | |          | |          |")
+print("   ________ \________/ ________    \________/   \________/   \________/   \________/   \________/ ")
+print("  /        \          /        \                                                                  ")
+print(" |  Volume  |        | Station  |                                                                 ")
+print(" |   DOWN   |        |   DOWN   |                                                                 ")
+print("  \________/          \________/                                                                  ")
 print()
 
 
@@ -267,3 +285,5 @@ except KeyboardInterrupt:
     lcd.show()
 
     print("\nProgram stopped.")
+
+
