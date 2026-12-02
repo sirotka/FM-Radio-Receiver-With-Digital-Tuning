@@ -3,8 +3,8 @@
 Členové týmu
 
 1. Ekaterina Krupenko (zodpovědná za simulaci ve Wokwi , testování na fyzické desce)
-2. Rostislav Lacek (zodpovědný za hardware, fyzické zapojení obvodu na desce a správu GitHub repozitáře)
-4. Vojtěch Kudela (zodpovědný za softwarovou architektonickou část, obsluhu FM přijímače a integraci logiky)
+2. Rostislav Lacek (zodpovědný za softwarovou architektonickou část, obsluhu FM přijímače a integraci logiky)
+3. Vojtěch Kudela (zodpovědný za hardware, fyzické zapojení obvodu na desce a správu GitHub repozitáře)
 
 
 
