@@ -109,11 +109,11 @@ Modul _[`ADKeyboard v3`](https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20P
 - ***Tlačítka 3 a 4 (Station DOWN a Station UP)***: Slouží k přeladění na nejbližší nižší, respetive vyšší, stanici.
 - ***Tlačítko 5 (Mute)***: Slouží k vypnutí a opětovnému zapnutí hlasitosti rádia.
 - 
-#### Druhá klávesnice
+#### Samostatná tlačítka
 - ***Tlačítka 1 a 2 (List UP a List DOWN)***: Slouží k listování v seznamu uložených stanic. Samotný posun kurzoru ještě nemění frekvenci, dokud uživatel volbu nepotvrdí.
-- ***Tlačítko 3 (Back)***: Slouží k vystoupení ze seznamu uložených stanic.
+- ***Tlačítko 3 (Choose)***: Přeladí rádio na právě vybranou stanici v seznamu.
 - ***Tlačítko 4 (Save)***: Uloží právě naladěnou stanici do seznamu stanic.
-- ***Tlačítko 5 (Choose)***: Přeladí rádio na právě vybranou stanici v seznamu.
+- ***Tlačítko 5 (Back)***: Slouží k vystoupení ze seznamu uložených stanic.
 
 
 ### _Uživatelské rozhraní_
@@ -158,13 +158,13 @@ Vizuální zpětnou vazbu obstarává LCD displej _[`Nokia 5110`]()_ (84×48 pix
 | GND | GND | Blok **Analog** (Pin GP26 / GND) | Společná zem |
 | OUT (S) | GP26 | Blok **Analog** (Pin GP26 / A) | Analogový vstup ADC0 pro čtení 5 tlačítek |
 
-### _ADKeyboard v3_ (druhá deska)
+### _Samostatná tlačítka_
 
-| Pin komponenty | Pico Pin Name | Blok / Konektor na desce | Funkce / Popis zapojení |
+| Funkce tlačítka | Pico Pin Name | Blok / Konektor na desce | Funkce / Popis zapojení |
 | :--- | :--- | :--- | :--- |
 | VCC | 3V3 | Blok **Analog** (Pin GP27 / 3V3) | Napájení odporové sítě tlačítek (3,3 V) |
 | GND | GND | Blok **Analog** (Pin GP27 / GND) | Společná zem |
-| OUT (S) | GP27 | Blok **Analog** (Pin GP27 / A) | Analogový vstup ADC0 pro čtení 5 tlačítek |
+| List UP | GP27 | Blok **Analog** (Pin GP27 / A) | Analogový vstup ADC0 pro čtení 5 tlačítek |
 
 
 # Softwarový popis
