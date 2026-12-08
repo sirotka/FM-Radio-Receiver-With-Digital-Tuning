@@ -426,9 +426,12 @@ Výstupem je výpis právě naladěné frekvence a nastavené hlasitosti.
 </table>
 
 ### Simulace ve Wokwi
-V prostředí Wokwi bylo vytvořeno zapojení všech používaných komponent a vlastní simulace FM modulu Si4703. Byla otestována komunikace I2C a digitální ladění frekvence pomocí MicroPythonu. Taktéž bylo otestováno ladění a MUTE enkodéru a funkčnost tlačítek ADKeyboard. 
 
-**Odkaz na simulaci naleznete _[`zde`](https://wokwi.com/projects/480485965769085953)_**
+Simulace odpovídá finálnímu zapojení a využívá stejnou řídicí logiku jako fyzické zařízení. Pro Si4703 a ADKeyboard v3 byly vytvořeny vlastní modely pomocí Custom Chips API.
+
+Simulace umožňuje ověřit ovládání rádia, vyhledávání stanic, regulaci hlasitosti, RDS, práci s předvolbami a aktualizaci displeje. Skutečný příjem FM signálu ani reprodukce zvuku nejsou simulovány.
+
+**Odkaz na simulaci naleznete [zde](https://wokwi.com/projects/480485965769085953).**
 
 
 ## Použité knihovny a verze MicroPythonu
