@@ -292,9 +292,11 @@ Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výc
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis_desky.png)
 
-### Ovládání a funkce tlačítek
+## Ovládání a funkce tlačítek
 
-#### Primární ovládání
+Ovládání digitálního FM přijímače zajišťuje jedna klávesnice ADKeyboard v3 a 5 samostatných tlačítek na nepájivém poli (představuje druhou klávesnici), které jsou připojeny k analogovým či digitálním vstupům Raspberry Pi Pico W. První klávesnice umožňuje ovládat hlasitost, vyhledávat rozhlasové stanice a ztlumit zvuk. Druhá klávesnice slouží k ukládání stanic do předvoleb a následné navigaci v jejich seznamu.
+
+### Primární ovládání
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis_ADKeyboard.png)
 
@@ -304,27 +306,22 @@ Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výc
 
 ### Podrobnější popis
 
-#### Ovládání klávesnic
-
-Ovládání digitálního FM přijímače zajišťují dvě odporové klávesnice ADKeyboard v3, které jsou připojeny k analogovým vstupům Raspberry Pi Pico W. Každá klávesnice má vlastní sadu pěti tlačítek a slouží k jinému účelu. První klávesnice umožňuje ovládat hlasitost, vyhledávat rozhlasové stanice a ztlumit zvuk. Druhá klávesnice slouží k ukládání stanic do předvoleb a následné navigaci v jejich seznamu.
-
-
-#### Nastavení hlasitosti
+#### *Nastavení hlasitosti*
 
 Hlasitost přehrávaného zvuku lze upravovat pomocí tlačítek ***Volume UP*** (`žluté tlačítko`) a ***Volume DOWN*** (`červené tlačítko`). Každým stisknutím se hlasitost zvýší nebo sníží o jeden stupeň v rozsahu 0–15. Aktuální nastavená hodnota se průběžně zobrazuje na LCD displeji.
 
 
-#### Vyhledávání rozhlasových stanic
+#### *Vyhledávání rozhlasových stanic*
 
 K automatickému vyhledávání rozhlasových stanic slouží tlačítka ***Station UP*** (`zelené tlačítko`) a ***Station DOWN*** (`modré tlačítko`). Jejich stisknutím se spustí automatické ladění směrem nahoru nebo dolů v FM pásmu pomocí funkcí `si4703SeekUp` a `si4703SeekDown`. Přijímač následně vyhledá nejbližší dostupnou rozhlasovou stanici v požadovaném směru.
 
 
-#### Ztlumení zvuku
+#### *Ztlumení zvuku*
 
 Pro okamžité ztlumení přehrávaného zvuku slouží tlačítko ***MUTE*** (`černé tlačítko`). Jeho stisknutím dojde k nastavení hlasitosti na hodnotu 0, přičemž původní úroveň hlasitosti je zachována pro její následné obnovení. Opětovným stisknutím tlačítka MUTE se zvuk obnoví na předchozí hodnotu. Režim MUTE se zároveň automaticky ukončí při použití tlačítek pro zvýšení nebo snížení hlasitosti.
 
 
-### Správa předvoleb
+## Správa předvoleb
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis%20tla%C4%8D%C3%ADtek.png)
 
@@ -333,18 +330,19 @@ Pro okamžité ztlumení přehrávaného zvuku slouží tlačítko ***MUTE*** (`
 - ***Bílé tlačítko (CHOOSE):*** Potvrdí a provede okamžité přeladění rádia na vybranou stanici ze seznamu předvoleb.
 - ***Zelené tlačítko (BACK):*** Slouží k opuštění režimu procházení seznamu stanic a návratu do výchozího zobrazení.
 
+### Podrobnější popis
 
-#### Procházení seznamu předvoleb
+#### *Procházení seznamu předvoleb*
 
 K procházení uložených rozhlasových stanic slouží tlačítka ***List UP*** (`červené tlačítko`) a ***List DOWN*** (`žluté tlačítko`) na druhé klávesnici. Pomocí těchto tlačítek se uživatel pohybuje mezi jednotlivými položkami seznamu uložených stanic. Během procházení nedochází k okamžitému přeladění přijímače, takže právě přehrávaná stanice zůstává beze změny.
 
 
-#### Ukládání rozhlasových stanic
+#### *Ukládání rozhlasových stanic*
 
 Pokud uživatel naladí stanici, kterou chce poslouchat i v budoucnu, může ji uložit do seznamu předvoleb pomocí tlačítka ***SAVE*** (`modré tlačítko` na druhé klávesnici). Do seznamu se uloží aktuálně naladěná frekvence včetně dostupného názvu stanice. Uložené stanice jsou automaticky řazeny vzestupně podle frekvence, což usnadňuje jejich pozdější vyhledávání.
 
 
-#### Výběr stanice a návrat do hlavního zobrazení
+#### *Výběr stanice a návrat do hlavního zobrazení*
 
 Po nalezení požadované stanice lze výběr potvrdit tlačítkem ***CHOOSE*** (`bílé tlačítko`). Tím dojde k přeladění přijímače na frekvenci vybrané stanice. Pokud uživatel nechce pokračovat v procházení seznamu předvoleb, může stisknout tlačítko ***BACK*** (`zelené tlačítko`), které ukončí režim procházení a vrátí zařízení do výchozího zobrazení rádia.
 
@@ -354,6 +352,13 @@ Rozdělení ovládání mezi dvě samostatné klávesnice umožňuje oddělit fu
 ### Video ukázka
 _[`Česky`](https://youtu.be/ILbMItslnFw)_
 _[`Rusky`](https://youtu.be/LVZH6REYgMs)_
+
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=QMtP-8n-iPY">
+    <img src="https://img.youtube.com/vi/QMtP-8n-iPY/maxresdefault.jpg" alt="Video návod" width="600">
+    <p><i>▶ Kliknutím spustíte video návod na YouTube </i></p>
+  </a>
+</div>
 
 # Poster
 
