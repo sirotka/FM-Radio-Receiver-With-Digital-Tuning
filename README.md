@@ -325,7 +325,7 @@ flowchart TB
     H --> D
     G -->|ANO| F
     F --> B
-    B -->|si4703SetChannel(frequency)| I["TUNE SETUP<br/>Nastavení požadované frekvence"]
+    B -->|Přímé naladění frekvence| I["TUNE SETUP<br/>Volání si4703SetChannel<br/>Nastavení požadované frekvence"]
     I --> J["WAIT TUNE<br/>Čtení registru STATUSRSSI"]
     J --> K{"Je STC = 1?"}
     K -->|ANO| L["Ukončení TUNE<br/>Vymazání bitu TUNE"]
