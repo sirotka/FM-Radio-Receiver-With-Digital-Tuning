@@ -177,7 +177,7 @@ Digitálního FM přijímače je naprogramován v jazyce **MicroPython** s důra
 
 Zdrojový kód je rozdělen do několika samostatných souborů v kořenovém adresaři projektu:
 
-- **`main.py`** – Hlavní aplikační skript. Obsahuje inicializaci periferií, správu předvoleb stanic, hlavní obslužnou smyčku (`while True`) a logiku zpracování pokynů z obou klávesnic.
+- **`main.py`** – Hlavní aplikační skript. Zobrazuje spuštění zařízení a přechody mezi běžným režimem rádia a procházením seznamu předvoleb.
 
 ```mermaid
 flowchart TB
@@ -202,12 +202,197 @@ flowchart TB
     E -->|BACK - návrat do hlavního zobrazení| D
 ```
 
+Vysvětlení: Po spuštění programu se inicializují periferie a FM tuner Si4703. Následně se nastaví výchozí frekvence a hlasitost a aplikace přejde do běžného režimu rádia. Stisknutím `List UP` nebo `List DOWN` se aktivuje režim procházení předvoleb. Vybraná stanice se přeladí až po potvrzení tlačítkem `CHOOSE`. Tlačítko `BACK` ukončuje procházení seznamu a vrací zařízení do výchozího zobrazení.
+
   
 - **`nokia5110.py`** – Ovladač grafického LCD displeje Nokia 5110. Zajišťuje SPI komunikaci, správu grafického bufferu (`framebuf`) a vykreslování hlavního rozhraní včetně stavových řádků, frekvence, názvu stanice v inverzním rámečku a dynamického ukazatele hlasitosti.
+
+#### Stavový automat příjmu RDS a aktualizace displeje
+
+
+``` mermaid
+flowchart TB
+    A["POČÁTEK<br/>Inicializace RDS bufferu"] --> B["Vymazání RDS bufferu<br/>Příprava 8 znakových pozic"]
+
+    B --> C["Kontrola časového intervalu<br/>150 ms"]
+
+    C --> D{"Je aktivní procházení předvoleb<br/>listIsActive?"}
+
+    D -->|ANO| C
+    D -->|NE| E["Aktualizace údajů z tuneru<br/>UpdateData()"]
+
+    E --> F["Načtení aktuální frekvence<br/>si4703GetChannel()"]
+
+    F --> G["Kontrola RDS dat<br/>si4703PollStationName()"]
+
+    G --> H["Načtení dostupných RDS skupin<br/>Maximálně 4 skupiny"]
+
+    H --> I{"Je příznak RDSR = 1?"}
+
+    I -->|NE| L["Sestavení názvu stanice<br/>z dostupného bufferu"]
+
+    I -->|ANO| J["Načtení registrů RDSB a RDSD"]
+
+    J --> K{"Typ skupiny 0A nebo 0B?"}
+
+    K -->|ANO| M["Zpracování dvou znaků<br/>Aktualizace RDS bufferu"]
+    K -->|NE| L
+
+    M --> L
+
+    L --> N{"Je název stanice dostupný?"}
+
+    N -->|ANO| O["Aktualizace názvu stanice<br/>station = name"]
+    N -->|NE| P["Zachování původního názvu"]
+
+    O --> Q["Načtení hlasitosti<br/>si4703GetVolume()"]
+    P --> Q
+
+    Q --> R["Aktualizace displeje<br/>draw_radio_screen()"]
+
+    R --> C
+```
+
+Vysvětlení: Program kontroluje dostupnost nových RDS dat v pravidelném intervalu 150 ms, pokud není aktivní režim procházení předvoleb. Pomocí funkce si4703PollStationName() načítá dostupné RDS skupiny, přičemž zpracovává především skupiny 0A a 0B, které obsahují název rozhlasové stanice (PS). Každá zpracovaná skupina doplňuje do interního bufferu dva znaky.
+
+Po sestavení dostupného názvu stanice se aktualizuje příslušná proměnná. Pokud nejsou k dispozici žádná použitelná RDS data, zachová se původní název stanice. Následně se načte aktuální hlasitost a pomocí funkce draw_radio_screen() se obnoví obsah LCD displeje.
+
+Při změně frekvence nebo spuštění vyhledávání stanic se RDS buffer vymaže, aby se nezobrazovaly znaky předchozí stanice.
+
   
 - **`adkeyboard.py`** – Modul pro obsluhu odporových klávesnic ADKeyboard v3 připojených na analogové vstupy (ADC). Třída `ADKeyboard` čte surové hodnoty z ADC (`read_u16()`) a pomocí prahových napěťových úrovní spolehlivě detekuje stisk konkrétního tlačítka (`1–5`).
+
+#### Stavový automat obsluhy klávesnice a tlačítek
+
+```mermaid
+flowchart TB
+    A["POČÁTEK<br/>Zahájení hlavní smyčky programu"] --> B["Čekání 50 ms<br/>time.sleep(0.05)"]
+
+    B --> C["Kontrola intervalu<br/>200 ms"]
+
+    C -->|Interval nesplněn| B
+    C -->|Interval splněn| D["Načtení analogové klávesnice<br/>ADC0"]
+
+    D --> E{"Bylo detekováno<br/>tlačítko 1–5?"}
+
+    E -->|ANO| F["Přiřazení funkce ADC klávesnice<br/>Volume / Station / MUTE"]
+
+    E -->|NE| G["Kontrola digitálních vstupů<br/>GPIO 3, 12, 15, 14, 13"]
+
+    G --> H{"Bylo detekováno<br/>stisknuté tlačítko?"}
+
+    H -->|ANO| I["Přiřazení funkce GPIO tlačítka<br/>List / SAVE / CHOOSE / BACK"]
+
+    H -->|NE| B
+
+    F --> J["Předání příkazu<br/>radioControlByKeyboard()"]
+    I --> J
+
+    J --> B
+```
+Nejprve se načítá analogová klávesnice připojená k ADC0. Pokud je detekováno stisknuté tlačítko, přiřadí se mu odpovídající funkce. V opačném případě se kontrolují digitální vstupy GPIO. Po vyhodnocení tlačítka se příkaz předá funkci radioControlByKeyboard(), která provede požadovanou operaci.
+
+
+#### Stavový automat regulace hlasitosti a funkce MUTE
+
+
+``` mermaid
+flowchart TB
+    A["POČÁTEK<br/>Výchozí stav muted = False"] --> B["ACTIVE<br/>Aktivní zvuk"]
+
+    B -->|Stisk MUTE| C["MUTED<br/>Ztlumený zvuk"]
+
+    C -->|Opětovný stisk MUTE| B
+
+    B -->|Volume UP| B
+    B -->|Volume DOWN| B
+
+    C -->|Volume UP / Volume DOWN| D["Ukončení režimu MUTE<br/>Úprava hlasitosti"]
+
+    D --> B
+
+    B --> C
+    C --> B
+```
+
+Při aktivaci MUTE program uloží aktuální hlasitost do proměnné lastVolume a nastaví hlasitost tuneru na hodnotu 0. Opětovným stisknutím tlačítka MUTE se původní hlasitost obnoví. Při stisknutí tlačítka Volume UP nebo Volume DOWN se režim MUTE automaticky ukončí a provede se úprava hlasitosti.
+
   
 - **`si4703Library.py`** – Knihovna pro obousměrnou I2C komunikaci s FM tunerem Si4703. Zajišťuje kompletní inicializaci čipu, ladění frekvence, digitální regulaci hlasitosti v rozsahu 0–15, ovládání režimu MUTE a dekódování RDS dat (Radio Data System) pro získání názvů stanic.
+
+#### Stavový automat inicializace FM tuner Si4703
+
+
+``` mermaid
+flowchart TB
+    A["POČÁTEK<br/>Zahájení inicializace tuneru"] --> B["Příprava I2C pinů<br/>SDA = 0 / SCL = 1"]
+
+    B --> C["Hardwarový reset Si4703<br/>RESET = 0 (100 ms)<br/>RESET = 1 (100 ms)"]
+
+    C --> D["Uvolnění I2C pinů<br/>Nastavení vstupů s Pull-up"]
+
+    D --> E["Inicializace sběrnice I2C<br/>Frekvence 100 kHz"]
+
+    E --> F["Vymazání RDS bufferu<br/>Načtení registrů"]
+
+    F --> G["Aktivace oscilátoru<br/>Zápis TEST1 = 0x8100"]
+
+    G --> H["Čekání na oscilátor<br/>500 ms"]
+
+    H --> I["Konfigurace registrů tuneru<br/>POWERCFG / SYSCONFIG1<br/>SYSCONFIG2 / SYSCONFIG3"]
+
+    I --> J["Nastavení parametrů přijímače<br/>RDS / De-emphasis 50 µs<br/>FM krok 100 kHz<br/>Výchozí hlasitost 1"]
+
+    J --> K["Čekání na dokončení konfigurace<br/>110 ms"]
+
+    K --> L["TUNER READY<br/>FM tuner připraven k provozu"]
+```
+
+Inicializace začíná přípravou komunikačních pinů a hardwarovým resetem čipu. Následně se spustí sběrnice I2C a aktivuje interní oscilátor. Po jeho ustálení se nastaví potřebné registry, aktivuje příjem RDS a nakonfigurují parametry FM přijímače. Po dokončení inicializace je tuner připraven pro další operace.
+
+
+#### Stavový automat ladění a vyhledávání stanic
+
+
+``` mermaid
+flowchart TB
+    A["POČÁTEK<br/>Tuner inicializován"] --> B["READY<br/>Tuner připraven"]
+
+    B -->|Station UP / Station DOWN| C["SEEK SETUP<br/>Nastavení směru vyhledávání"]
+
+    C --> D["WAIT SEEK<br/>Čekání na dokončení SEEK"]
+
+    D --> E{"Je příznak STC = 1?"}
+
+    E -->|ANO| F["Dokončení SEEK<br/>Vymazání bitu SEEK"]
+
+    E -->|NE| G{"Byl překročen limit<br/>5 sekund?"}
+
+    G -->|NE| D
+    G -->|ANO| F
+
+    F --> B
+
+    B -->|SetChannel frequency| H["TUNE SETUP<br/>Nastavení požadované frekvence"]
+
+    H --> I["WAIT TUNE<br/>Čekání na dokončení TUNE"]
+
+    I --> J{"Je příznak STC = 1?"}
+
+    J -->|ANO| K["Dokončení TUNE<br/>Vymazání bitu TUNE"]
+
+    J -->|NE| L{"Byl překročen limit<br/>5 sekund?"}
+
+    L -->|NE| I
+    L -->|ANO| K
+
+    K --> B
+```
+
+Při stisknutí tlačítka Station UP nebo Station DOWN se spustí automatické vyhledávání stanice v požadovaném směru. Tuner aktivuje příznak SEEK a mikrokontrolér následně kontroluje stavový registr STATUSRSSI, ve kterém sleduje příznak STC (Seek/Tune Complete).
+
+Při přímém výběru uložené stanice se využívá funkce si4703SetChannel(), která nastaví požadovanou frekvenci a aktivuje příznak TUNE. V obou případech program čeká na dokončení operace, přičemž maximální čekací doba je 5 sekund. Po dokončení nebo překročení časového limitu se příslušný řídicí příznak deaktivuje a tuner se vrací do připraveného stavu.
+
 
 ## Architektura ovládání a klávesnice
 
