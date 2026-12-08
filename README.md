@@ -95,15 +95,17 @@ Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače
 ## Popis jednotlivých komponent
 
 ### _Příjem a zpracování FM signálu_
-Základem rádiové části je integrovaný digitální tuner _[`Si4703`](https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-3-pico-w-datasheet.pdf)_, který s mikrokontrolérem komunikuje přes I2C sběrnici a řídicí resetovací pin. 
+Základem rádiové části je digitální FM tuner _[`Si4703`](https://cdn.sparkfun.com/assets/learn_tutorials/2/7/4/Si4703_datasheet.pdf)_, který s mikrokontrolérem komunikuje přes sběrnici I2C. Kromě datových vodičů SDA a SCL je připojen také resetovací pin a vývod GPIO2/IRQ. 
 - ***Zpracování signálu***: Čip obstarává kompletní příjem, demodulaci a stereofonní dekódování FM vysílání v běžném rozhlasovém pásmu 87,5–108,0 MHz. K tomuto byla použita tato _[`knihovna`](https://github.com/ryedwards/si4703RaspberryPi)_.
-- ***Dekódování RDS (Radio Data System)***: Kromě samotného audia přijímač průběžně čte RDS data, ze kterých software vytahuje oficiální názvy stanic (např. *EVROPA 2*, *ČRo 1*) a posílá je na displej.
-- ***Hardwarová regulace hlasitosti***: Hlasitost se nastavuje digitálně přímým zápisem do vnitřních registrů čipu (v rozsahu 0–15), což zaručuje čistý výstup bez nutnosti používat vnější analogový potenciometr.
+- ***Dekódování RDS (Radio Data System)***: Přijímač načítá dostupné RDS skupiny 0A a 0B, které nesou název stanice (PS). Software z přijatých znaků postupně sestavuje název stanice a zobrazuje jej na displeji. Název může být zobrazen i před přijetím všech osmi znaků.
+- ***Regulace hlasitosti***: Hlasitost se nastavuje digitálně zápisem do registru tuneru v rozsahu 0–15. Funkce MUTE je v hlavním programu realizována nastavením hlasitosti na 0 a uložením předchozí hodnoty pro její pozdější obnovení.
 - ***Anténa***: Jako přijímací anténa pro FM signál slouží sluchátkový kabel.
 
 
-### _Ladění frekvence, ovládání hlasitosti a správa předvoleb_
-Modul _[`ADKeyboard v3`](https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20PDFs/DFR0075_Web.pdf)_ sdružuje pět mikrospínačů připojených na jediný analogový vstup ADC0. Každé tlačítko aktivuje jiný odporový dělič a vytvoří na vstupu unikátní napěťovou úroveň (0–3,3 V). Software hodnoty filtruje proti zákmitu (*debouncing*) a rozděluje je do níže popsaných funkcí:
+### _Ovládání hlasitosti, ladění frekvence a správa předvoleb_
+Pro ovládání zařízení se používá jedna odporová klávesnice _[`ADKeyboard v3`](https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20PDFs/DFR0075_Web.pdf)_ připojená k analogovému vstupu `ADC0` (GP26). Klávesnice obsahuje pět tlačítek zapojených přes odporovou síť. Každé tlačítko vytváří jinou napěťovou úroveň, kterou program vyhodnocuje pomocí prahových hodnot naměřených funkcí `ADC.read_u16()`.
+
+Druhou skupinu ovládacích prvků tvoří pět samostatných tlačítek na nepájivém poli připojených k digitálním vstupům GP3, GP12, GP15, GP14 a GP13. V programu jsou tyto vstupy nastaveny jako `Pin.IN` s interním `Pin.PULL_UP`; stisk tlačítka je proto detekován logickou nulou.
 
 #### První klávesnice
 - ***Tlačítka 1 a 2 (Volume UP a Volume DOWN)***: Slouží k přímé úpravě hlasitosti v registru tuneru s okamžitou odezvou na obrazovce.
@@ -116,13 +118,18 @@ Modul _[`ADKeyboard v3`](https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20P
 - ***Tlačítko 4 (SAVE)***: Uloží právě naladěnou stanici do seznamu stanic.
 - ***Tlačítko 5 (BACK)***: Slouží k vystoupení ze seznamu uložených stanic.
 
+Software v dodané podobě neimplementuje časové odrušení zákmitů tlačítek (*debounce*). Hlavní program kontroluje uživatelské vstupy v intervalu 200 ms; při držení tlačítka tak může být stejný příkaz vyvolán opakovaně.
+
 
 ### _Uživatelské rozhraní_
-Vizuální zpětnou vazbu obstarává LCD displej _[`Nokia 5110`]()_ (84×48 pixelů) připojený přes SPI sběrnici. Informace jsou na obrazovce rozděleny do přehledných zón:
-- ***Hlavní údaj o frekvenci***: Výrazné zobrazení aktuálně naladěné frekvence v MHz (např. **105.5 MHz**).
-- ***Identifikace stanice (RDS / Paměť)***: Vyhrazený řádek pro název stanice načtený z RDS nebo z uložených předvoleb.
-- ***Indikátor hlasitosti***: Grafický či číselný ukazatel (0–15) reagující na stisk tlačítek hlasitosti.
-- ***Seznam předvoleb (Preset List)***: Spodní část obrazovky určená k procházení uložených stanic pomocí kurzoru ovládaného tlačítky.
+Vizuální zpětnou vazbu obstarává LCD displej _[`Nokia 5110`](https://cdn.sparkfun.com/assets/b/1/b/e/f/Nokia5110.pdf)_ (84 × 48 pixelů) připojený přes SPI sběrnici. Funkce `draw_radio_screen()` vykresluje následující údaje:
+- ***Stav přijímače***: Textové označení `FM: ON` (v současném programu je tento stav předáván funkci napevno jako `True`).
+- ***Hlavní údaj o frekvenci***: Aktuálně naladěná frekvence v MHz.
+- ***Identifikace stanice***: Název stanice sestavený z dostupných RDS dat nebo výchozí text `MANUAL`.
+- ***Indikátor hlasitosti***: Číselný údaj v rozsahu 0–15 a grafický sloupcový ukazatel.
+- ***Indikace MUTE***: Při aktivním ztlumení se místo údaje o hlasitosti zobrazí nápis `MUTE`.
+
+Displej nezobrazuje celý seznam uložených předvoleb. Při procházení seznamu se na displeji zobrazuje právě vybraná stanice a její frekvence.
 
 
 ## Tabulka mapování hardwarových pinů 
@@ -155,275 +162,233 @@ Vizuální zpětnou vazbu obstarává LCD displej _[`Nokia 5110`]()_ (84×48 pix
 
 | Pin komponenty | Pico Pin Name | Blok / Konektor na desce | Funkce / Popis zapojení |
 | :--- | :--- | :--- | :--- |
-| VCC | 3V3 | Blok **Analog** (Pin GP26 / 3V3) | Napájení odporové sítě tlačítek (3,3 V) |
-| GND | GND | Blok **Analog** (Pin GP26 / GND) | Společná zem |
-| OUT (S) | GP26 | Blok **Analog** (Pin GP26 / A) | Analogový vstup ADC0 pro čtení 5 tlačítek |
+| VCC | 3V3 | Blok **Analog** (Pin 3V3) | Napájení odporové sítě tlačítek (3,3 V) |
+| GND | GND | Blok **Analog** (Pin GND) | Společná zem |
+| OUT (S) | GP26 | Blok **Analog** (Pin GP26 / A) | Analogový vstup ADC0 pro čtení pěti tlačítek |
 
 ### _Samostatná tlačítka_
 
 | Funkce tlačítka | Pico Pin Name | Blok / Konektor na desce | Funkce / Popis zapojení |
 | :--- | :--- | :--- | :--- |
-| List UP | GP3 | Blok **Digital** (Pin GP3 / D) | Digitální vstup pro detekci stisku |
-| List DOWN | GP12 | Blok **Digital** (Pin GP12 / D) | Digitální vstup pro detekci stisku |
-| CHOOSE | GP13 | Blok **Digital** (Pin GP15 / D) | Digitální vstup pro detekci stisku |
-| SAVE | GP14 | Blok **Digital** (Pin GP14 / D) | Digitální vstup pro detekci stisku |
-| BACK | GP15 | Blok **Digital** (Pin GP13 / D) | Digitální vstup pro detekci stisku |
+| List UP | GP3 | Blok **Digital** (Pin GP3 / D) | Digitální vstup s interním pull-up; stisk je aktivní v logické 0 |
+| List DOWN | GP12 | Blok **Digital** (Pin GP12 / D) | Digitální vstup s interním pull-up; stisk je aktivní v logické 0 |
+| BACK | GP15 | Blok **Digital** (Pin GP15 / D) | Digitální vstup s interním pull-up; stisk je aktivní v logické 0 |
+| SAVE | GP14 | Blok **Digital** (Pin GP14 / D) | Digitální vstup s interním pull-up; stisk je aktivní v logické 0 |
+| CHOOSE | GP13 | Blok **Digital** (Pin GP13 / D) | Digitální vstup s interním pull-up; stisk je aktivní v logické 0 |
 
 
 # Softwarový popis
 
-Digitálního FM přijímače je naprogramován v jazyce **MicroPython** s důrazem na přehlednost a okamžitou odezvu na uživatelské podněty v reálném čase. Architektura softwaru striktně odděluje obsluhu hardwarových ovladačů, aplikační logiku a vykreslování uživatelského rozhraní, což zajišťuje vysokou stabilitu a udržovatelnost celého systému.
+Software digitálního FM přijímače je naprogramován v jazyce **MicroPython**. Hlavní skript zajišťuje inicializaci periferií, načítání ovládacích prvků, řízení FM tuneru a aktualizaci displeje. Samostatné moduly obsluhují odporovou klávesnici, LCD displej a komunikaci s tunerem Si4703.
 
 ## Struktura modulů
 
-Zdrojový kód je rozdělen do několika samostatných souborů v kořenovém adresaři projektu:
+Zdrojový kód je rozdělen do samostatných souborů. Hlavní aplikační moduly jsou umístěny v kořenovém adresáři projektu:
 
-- **`main.py`** – Hlavní aplikační skript. Zobrazuje spuštění zařízení a přechody mezi běžným režimem rádia a procházením seznamu předvoleb.
+- **`main.py`** – Hlavní aplikační skript. Inicializuje displej, klávesnici a FM tuner, nastavuje výchozí frekvenci a hlasitost, zpracovává příkazy z tlačítek a aktualizuje údaje zobrazované na LCD. Obsahuje také hlavní provozní smyčku a správu seznamu předvoleb.
 
 ```mermaid
 flowchart TB
     A["POČÁTEK<br/>Spuštění hlavní aplikace"] --> B["Inicializace periferií<br/>LCD, ADC0, GPIO, Si4703"]
-
-    B --> C["Nastavení výchozích hodnot<br/>Frekvence 98,7 MHz<br/>Hlasitost 8"]
-
+    B --> C["Inicializace tuneru<br/>Naladění 98,7 MHz<br/>Nastavení hlasitosti 8"]
     C --> D["RADIO<br/>Běžný režim rádia"]
 
     D -->|Volume UP / Volume DOWN| D
     D -->|Station UP / Station DOWN| D
     D -->|MUTE| D
     D -->|SAVE| D
-
     D -->|List UP / List DOWN| E["BROWSE<br/>Procházení předvoleb"]
 
     E -->|List UP / List DOWN| E
     E -->|SAVE| E
     E -->|Volume / Station / MUTE| E
-
-    E -->|CHOOSE - potvrzení předvolby| D
-    E -->|BACK - návrat do hlavního zobrazení| D
+    E -->|CHOOSE - přeladění na vybranou stanici| D
+    E -->|BACK - návrat k naladěné stanici| D
 ```
 
-Vysvětlení: Po spuštění programu se inicializují periferie a FM tuner Si4703. Následně se nastaví výchozí frekvence a hlasitost a aplikace přejde do běžného režimu rádia. Stisknutím `List UP` nebo `List DOWN` se aktivuje režim procházení předvoleb. Vybraná stanice se přeladí až po potvrzení tlačítkem `CHOOSE`. Tlačítko `BACK` ukončuje procházení seznamu a vrací zařízení do výchozího zobrazení.
+Vysvětlení: Po spuštění programu se inicializují periferie a tuner Si4703. Hlavní program následně nastaví frekvenci 98,7 MHz a hlasitost 8 a načte aktuální údaje z tuneru. Stisknutím `List UP` nebo `List DOWN` se aktivuje procházení předvoleb. Výběr se na tuner přenese až tlačítkem `CHOOSE`; tlačítko `BACK` ukončí procházení a znovu načte údaje o skutečně naladěné stanici. V režimu procházení zůstávají dostupné i další příkazy. Příkazy pro změnu hlasitosti nebo SEEK mohou přes `update_display()` znovu načíst údaje z tuneru a přepsat právě prohlíženou položku. Tlačítko `SAVE` v tomto režimu ukládá hodnoty aktuálně uložené v proměnných `station` a `frequency`, které mohou představovat vybranou předvolbu.
 
   
-- **`nokia5110.py`** – Ovladač grafického LCD displeje Nokia 5110. Zajišťuje SPI komunikaci, správu grafického bufferu (`framebuf`) a vykreslování hlavního rozhraní včetně stavových řádků, frekvence, názvu stanice v inverzním rámečku a dynamického ukazatele hlasitosti.
+- **`nokia5110.py`** – Ovladač grafického LCD displeje Nokia 5110. Zajišťuje SPI komunikaci, správu grafického bufferu (`framebuf`) a vykreslování stavu přijímače, frekvence, názvu stanice v inverzním rámečku, číselné hlasitosti, sloupcového ukazatele nebo nápisu `MUTE`.
+
 
 #### Stavový automat příjmu RDS a aktualizace displeje
 
-
-``` mermaid
+```mermaid
 flowchart TB
-    A["POČÁTEK<br/>Inicializace RDS bufferu"] --> B["Vymazání RDS bufferu<br/>Příprava 8 znakových pozic"]
-
-    B --> C["Kontrola časového intervalu<br/>150 ms"]
-
-    C --> D{"Je aktivní procházení předvoleb<br/>listIsActive?"}
-
-    D -->|ANO| C
-    D -->|NE| E["Aktualizace údajů z tuneru<br/>UpdateData()"]
-
-    E --> F["Načtení aktuální frekvence<br/>si4703GetChannel()"]
-
-    F --> G["Kontrola RDS dat<br/>si4703PollStationName()"]
-
-    G --> H["Načtení dostupných RDS skupin<br/>Maximálně 4 skupiny"]
-
-    H --> I{"Je příznak RDSR = 1?"}
-
-    I -->|NE| L["Sestavení názvu stanice<br/>z dostupného bufferu"]
-
-    I -->|ANO| J["Načtení registrů RDSB a RDSD"]
-
-    J --> K{"Typ skupiny 0A nebo 0B?"}
-
-    K -->|ANO| M["Zpracování dvou znaků<br/>Aktualizace RDS bufferu"]
-    K -->|NE| L
-
-    M --> L
-
-    L --> N{"Je název stanice dostupný?"}
-
-    N -->|ANO| O["Aktualizace názvu stanice<br/>station = name"]
-    N -->|NE| P["Zachování původního názvu"]
-
-    O --> Q["Načtení hlasitosti<br/>si4703GetVolume()"]
-    P --> Q
-
-    Q --> R["Aktualizace displeje<br/>draw_radio_screen()"]
-
-    R --> C
+    A["POČÁTEK<br/>Spuštění hlavní smyčky"] --> B["Čekání v hlavní smyčce<br/>50 ms"]
+    B --> C{"Uplynulo 150 ms<br/>od poslední aktualizace?"}
+    C -->|NE| B
+    C -->|ANO| D{"Je aktivní procházení předvoleb<br/>listIsActive?"}
+    D -->|ANO| B
+    D -->|NE| E["UpdateData()<br/>Aktualizace údajů z tuneru"]
+    E --> F["Načtení frekvence<br/>si4703GetChannel()"]
+    F --> G["Kontrola RDS<br/>si4703PollStationName(max_groups=4)"]
+    G --> H["Načtení dostupných RDS skupin<br/>Dokud je RDSR = 1, maximálně 4 skupiny"]
+    H --> I{"Obsahuje skupina typ 0A nebo 0B?"}
+    I -->|ANO| J["Zpracování znaků PS<br/>Doplnění až dvou znaků do bufferu"]
+    I -->|NE| H
+    J --> L["Sestavení dostupného názvu stanice"]
+    L --> M{"Je sestavený název neprázdný?"}
+    M -->|ANO| N["Aktualizace proměnné station"]
+    M -->|NE| O["Zachování předchozího názvu stanice"]
+    N --> P["Načtení hlasitosti<br/>si4703GetVolume()"]
+    O --> P
+    P --> Q["Vykreslení displeje<br/>draw_radio_screen()"]
+    Q --> B
 ```
 
-Vysvětlení: Program kontroluje dostupnost nových RDS dat v pravidelném intervalu 150 ms, pokud není aktivní režim procházení předvoleb. Pomocí funkce si4703PollStationName() načítá dostupné RDS skupiny, přičemž zpracovává především skupiny 0A a 0B, které obsahují název rozhlasové stanice (PS). Každá zpracovaná skupina doplňuje do interního bufferu dva znaky.
+Vysvětlení: Hlavní smyčka kontroluje časový interval 150 ms. Pokud interval uplynul a není aktivní procházení předvoleb, zavolá se `UpdateData()`. Ta načte aktuální frekvenci, zavolá `si4703PollStationName(max_groups=4)` a načte hlasitost tuneru. Funkce RDS zpracuje nejvýše čtyři dostupné skupiny v jednom volání a skončí dříve, pokud příznak `RDSR` signalizuje, že žádná další skupina není připravena.
 
-Po sestavení dostupného názvu stanice se aktualizuje příslušná proměnná. Pokud nejsou k dispozici žádná použitelná RDS data, zachová se původní název stanice. Následně se načte aktuální hlasitost a pomocí funkce draw_radio_screen() se obnoví obsah LCD displeje.
+Název stanice se sestavuje ze skupin 0A a 0B, které nesou osm znaků PS, po dvou znacích v jedné skupině. Použitá funkce `si4703PollStationName()` však nečeká na úplné přijetí všech osmi znaků; může proto vrátit i částečně sestavený název. Pokud zatím žádný znak není k dispozici, hlavní program zachová předchozí hodnotu proměnné `station`.
 
-Při změně frekvence nebo spuštění vyhledávání stanic se RDS buffer vymaže, aby se nezobrazovaly znaky předchozí stanice.
+Při změně frekvence nebo spuštění SEEK se RDS buffer vymaže. Během procházení předvoleb je pravidelná aktualizace RDS a displeje přes hlavní časovač pozastavena.
 
   
-- **`adkeyboard.py`** – Modul pro obsluhu odporových klávesnic ADKeyboard v3 připojených na analogové vstupy (ADC). Třída `ADKeyboard` čte surové hodnoty z ADC (`read_u16()`) a pomocí prahových napěťových úrovní spolehlivě detekuje stisk konkrétního tlačítka (`1–5`).
+- **`adkeyboard.py`** – Modul pro obsluhu jedné odporové klávesnice ADKeyboard v3 připojené k ADC0 (GP26). Třída `ADKeyboard` čte surové hodnoty ADC pomocí `read_u16()` a podle prahových hodnot rozlišuje pět tlačítek. Funkce `was_pressed()` v dodané podobě pouze vrací aktuálně rozpoznané tlačítko a neprovádí časové odrušení zákmitů (*debounce*). Pět samostatných tlačítek pro správu předvoleb je obsluhováno přímo v `main.py` přes digitální
 
 #### Stavový automat obsluhy klávesnice a tlačítek
 
 ```mermaid
 flowchart TB
-    A["POČÁTEK<br/>Zahájení hlavní smyčky programu"] --> B["Čekání 50 ms<br/>time.sleep(0.05)"]
-
-    B --> C["Kontrola intervalu<br/>200 ms"]
-
-    C -->|Interval nesplněn| B
-    C -->|Interval splněn| D["Načtení analogové klávesnice<br/>ADC0"]
-
-    D --> E{"Bylo detekováno<br/>tlačítko 1–5?"}
-
-    E -->|ANO| F["Přiřazení funkce ADC klávesnice<br/>Volume / Station / MUTE"]
-
-    E -->|NE| G["Kontrola digitálních vstupů<br/>GPIO 3, 12, 15, 14, 13"]
-
-    G --> H{"Bylo detekováno<br/>stisknuté tlačítko?"}
-
-    H -->|ANO| I["Přiřazení funkce GPIO tlačítka<br/>List / SAVE / CHOOSE / BACK"]
-
-    H -->|NE| B
-
-    F --> J["Předání příkazu<br/>radioControlByKeyboard()"]
-    I --> J
-
-    J --> B
+    A["POČÁTEK<br/>Spuštění hlavní smyčky"] --> B["Čekání 50 ms<br/>time.sleep(0.05)"]
+    B --> C{"Uplynulo 200 ms<br/>od poslední kontroly tlačítek?"}
+    C -->|NE| B
+    C -->|ANO| D["Načtení ADKeyboard v3<br/>ADC0 / GP26"]
+    D --> E{"Bylo rozpoznáno tlačítko 1–5?"}
+    E -->|ANO| F["Přiřazení funkce ADKeyboard<br/>Volume / Station / MUTE"]
+    E -->|NE| G["Kontrola samostatných tlačítek<br/>GPIO 3, 12, 15, 14, 13"]
+    G --> H{"Byl detekován stisk?"}
+    H -->|ANO| I["Přiřazení funkce GPIO tlačítka<br/>List / BACK / SAVE / CHOOSE"]
+    H -->|NE| J["Žádný příkaz<br/>key = None"]
+    F --> K["radioControlByKeyboard(key)"]
+    I --> K
+    J --> K
+    K --> B
 ```
-Nejprve se načítá analogová klávesnice připojená k ADC0. Pokud je detekováno stisknuté tlačítko, přiřadí se mu odpovídající funkce. V opačném případě se kontrolují digitální vstupy GPIO. Po vyhodnocení tlačítka se příkaz předá funkci radioControlByKeyboard(), která provede požadovanou operaci.
+
+Hlavní smyčka se opakuje s prodlevou 50 ms, ale funkce `getKey()` se volá pouze po uplynutí intervalu 200 ms. Nejprve se načte analogová klávesnice na ADC0. Pokud není rozpoznáno žádné tlačítko, program prochází samostatné digitální vstupy v pořadí GP3, GP12, GP15, GP14 a GP13. Pokud je tlačítko nalezeno, jeho funkce se předá do `radioControlByKeyboard()`. Analogová klávesnice má přednost před samostatnými tlačítky, protože se kontroluje jako první. Vstupy jsou aktivní v logické nule. Funkce `was_pressed()` v dodaném modulu neprovádí debounce a při podržení tlačítka může být stejný příkaz vyvoláván opakovaně v dalších kontrolních intervalech.
 
 
 #### Stavový automat regulace hlasitosti a funkce MUTE
 
-
-``` mermaid
+```mermaid
 flowchart TB
-    A["POČÁTEK<br/>Výchozí stav muted = False"] --> B["ACTIVE<br/>Aktivní zvuk"]
-
-    B -->|Stisk MUTE| C["MUTED<br/>Ztlumený zvuk"]
-
-    C -->|Opětovný stisk MUTE| B
-
-    B -->|Volume UP| B
-    B -->|Volume DOWN| B
-
-    C -->|Volume UP / Volume DOWN| D["Ukončení režimu MUTE<br/>Úprava hlasitosti"]
-
-    D --> B
-
-    B --> C
-    C --> B
+    A["POČÁTEK<br/>Výchozí stav muted = False"] --> B["ACTIVE<br/>Zvuk není ztlumen"]
+    B -->|Stisk MUTE| C["Uložení aktuální hlasitosti<br/>lastVolume = aktuální hlasitost"]
+    C --> D["MUTED<br/>Nastavení hlasitosti na 0"]
+    D -->|Opětovný stisk MUTE| E["Obnovení hlasitosti<br/>si4703SetVolume(lastVolume)"]
+    E --> B
+    B -->|Volume UP / Volume DOWN| F["Změna hlasitosti o jeden stupeň"]
+    F --> B
+    D -->|Volume UP / Volume DOWN| G["Ukončení MUTE<br/>Změna hlasitosti o jeden stupeň"]
+    G --> B
 ```
 
-Při aktivaci MUTE program uloží aktuální hlasitost do proměnné lastVolume a nastaví hlasitost tuneru na hodnotu 0. Opětovným stisknutím tlačítka MUTE se původní hlasitost obnoví. Při stisknutí tlačítka Volume UP nebo Volume DOWN se režim MUTE automaticky ukončí a provede se úprava hlasitosti.
+Při aktivaci MUTE program načte aktuální hlasitost tuneru do proměnné `lastVolume` a nastaví hlasitost na 0. Opětovným stisknutím tlačítka MUTE se uložená hodnota obnoví. Stisknutí tlačítka Volume UP nebo Volume DOWN nastaví `muted = False` a upraví hlasitost o jeden stupeň. Omezení rozsahu 0–15 zajišťuje metoda `si4703SetVolume()` v knihovně tuneru.
 
   
-- **`si4703Library.py`** – Knihovna pro obousměrnou I2C komunikaci s FM tunerem Si4703. Zajišťuje kompletní inicializaci čipu, ladění frekvence, digitální regulaci hlasitosti v rozsahu 0–15, ovládání režimu MUTE a dekódování RDS dat (Radio Data System) pro získání názvů stanic.
+- **`si4703Library.py`** – Knihovna pro obousměrnou komunikaci I2C s FM tunerem Si4703. Zajišťuje inicializaci čipu, přímé ladění frekvence, automatické vyhledávání stanic, nastavení a čtení hlasitosti v rozsahu 0–15 a načítání RDS dat. Samostatná funkce MUTE není v knihovně implementována; hlavní program ji realizuje uložením předchozí hlasitosti a nastavením hlasitosti tuneru na 0.
 
 #### Stavový automat inicializace FM tuner Si4703
 
-
-``` mermaid
+```mermaid
 flowchart TB
     A["POČÁTEK<br/>Zahájení inicializace tuneru"] --> B["Příprava I2C pinů<br/>SDA = 0 / SCL = 1"]
-
     B --> C["Hardwarový reset Si4703<br/>RESET = 0 (100 ms)<br/>RESET = 1 (100 ms)"]
-
-    C --> D["Uvolnění I2C pinů<br/>Nastavení vstupů s Pull-up"]
-
-    D --> E["Inicializace sběrnice I2C<br/>Frekvence 100 kHz"]
-
-    E --> F["Vymazání RDS bufferu<br/>Načtení registrů"]
-
+    C --> D["Uvolnění I2C pinů<br/>Vstupy s pull-up"]
+    D --> E["Inicializace I2C<br/>100 kHz"]
+    E --> F["Vymazání interního RDS bufferu<br/>Načtení registrů"]
     F --> G["Aktivace oscilátoru<br/>Zápis TEST1 = 0x8100"]
-
     G --> H["Čekání na oscilátor<br/>500 ms"]
-
-    H --> I["Konfigurace registrů tuneru<br/>POWERCFG / SYSCONFIG1<br/>SYSCONFIG2 / SYSCONFIG3"]
-
-    I --> J["Nastavení parametrů přijímače<br/>RDS / De-emphasis 50 µs<br/>FM krok 100 kHz<br/>Výchozí hlasitost 1"]
-
-    J --> K["Čekání na dokončení konfigurace<br/>110 ms"]
-
-    K --> L["TUNER READY<br/>FM tuner připraven k provozu"]
+    H --> I["Konfigurace registrů<br/>POWERCFG / SYSCONFIG1<br/>SYSCONFIG2 / SYSCONFIG3"]
+    I --> J["Aktivace RDS a nastavení parametrů<br/>De-emphasis 50 µs<br/>Krok 100 kHz<br/>Výchozí hlasitost 1"]
+    J --> K["Čekání po konfiguraci<br/>110 ms"]
+    K --> L["TUNER READY<br/>Inicializace dokončena"]
+    L --> M["Následné nastavení v main.py<br/>Frekvence 98,7 MHz<br/>Hlasitost 8"]
 ```
 
-Inicializace začíná přípravou komunikačních pinů a hardwarovým resetem čipu. Následně se spustí sběrnice I2C a aktivuje interní oscilátor. Po jeho ustálení se nastaví potřebné registry, aktivuje příjem RDS a nakonfigurují parametry FM přijímače. Po dokončení inicializace je tuner připraven pro další operace.
+Inicializace začíná nastavením SDA a SCL do požadovaných stavů a hardwarovým resetem čipu. Poté se piny uvolní pro I2C a spustí se sběrnice s frekvencí 100 kHz. Knihovna aktivuje oscilátor zápisem do registru `TEST1` a čeká 500 ms. Následně nastaví registry tuneru, aktivuje RDS, evropskou de-emfázi 50 µs a krok ladění 100 kHz. V rámci inicializace se nastaví hlasitost na 1. Po dokončení inicializace hlavní program nastaví frekvenci 98,7 MHz a hlasitost 8.
 
 
 #### Stavový automat ladění a vyhledávání stanic
 
-
-``` mermaid
+```mermaid
 flowchart TB
     A["POČÁTEK<br/>Tuner inicializován"] --> B["READY<br/>Tuner připraven"]
-
-    B -->|Station UP / Station DOWN| C["SEEK SETUP<br/>Nastavení směru vyhledávání"]
-
-    C --> D["WAIT SEEK<br/>Čekání na dokončení SEEK"]
-
-    D --> E{"Je příznak STC = 1?"}
-
-    E -->|ANO| F["Dokončení SEEK<br/>Vymazání bitu SEEK"]
-
-    E -->|NE| G{"Byl překročen limit<br/>5 sekund?"}
-
-    G -->|NE| D
+    B -->|Station UP / Station DOWN| C["SEEK SETUP<br/>Nastavení směru SEEK"]
+    C --> D["WAIT SEEK<br/>Čtení registru STATUSRSSI"]
+    D --> E{"Je STC = 1?"}
+    E -->|ANO| F["Ukončení SEEK<br/>Vymazání bitu SEEK"]
+    E -->|NE| G{"Uplynulo 5 sekund?"}
+    G -->|NE| H["Čekání 20 ms"]
+    H --> D
     G -->|ANO| F
-
     F --> B
-
-    B -->|SetChannel frequency| H["TUNE SETUP<br/>Nastavení požadované frekvence"]
-
-    H --> I["WAIT TUNE<br/>Čekání na dokončení TUNE"]
-
-    I --> J{"Je příznak STC = 1?"}
-
-    J -->|ANO| K["Dokončení TUNE<br/>Vymazání bitu TUNE"]
-
-    J -->|NE| L{"Byl překročen limit<br/>5 sekund?"}
-
-    L -->|NE| I
-    L -->|ANO| K
-
-    K --> B
+    B -->|si4703SetChannel(frequency)| I["TUNE SETUP<br/>Nastavení požadované frekvence"]
+    I --> J["WAIT TUNE<br/>Čtení registru STATUSRSSI"]
+    J --> K{"Je STC = 1?"}
+    K -->|ANO| L["Ukončení TUNE<br/>Vymazání bitu TUNE"]
+    K -->|NE| M{"Uplynulo 5 sekund?"}
+    M -->|NE| N["Čekání 20 ms"]
+    N --> J
+    M -->|ANO| L
+    L --> B
 ```
 
-Při stisknutí tlačítka Station UP nebo Station DOWN se spustí automatické vyhledávání stanice v požadovaném směru. Tuner aktivuje příznak SEEK a mikrokontrolér následně kontroluje stavový registr STATUSRSSI, ve kterém sleduje příznak STC (Seek/Tune Complete).
+Při stisknutí tlačítka Station UP nebo Station DOWN se spustí automatické vyhledávání stanice v požadovaném směru. Knihovna nastaví příznak `SEEK` a v cyklu čte registr `STATUSRSSI`, ve kterém sleduje příznak `STC` (Seek/Tune Complete). Mezi kontrolami čeká 20 ms.
 
-Při přímém výběru uložené stanice se využívá funkce si4703SetChannel(), která nastaví požadovanou frekvenci a aktivuje příznak TUNE. V obou případech program čeká na dokončení operace, přičemž maximální čekací doba je 5 sekund. Po dokončení nebo překročení časového limitu se příslušný řídicí příznak deaktivuje a tuner se vrací do připraveného stavu.
+Při přímém výběru uložené stanice se využívá funkce `si4703SetChannel()`, která nastaví požadovanou frekvenci a aktivuje příznak `TUNE`. U obou operací je čekání omezeno na 5 sekund. Po zaznamenání `STC` nebo po uplynutí časového limitu knihovna provede závěrečné čtení registrů, deaktivuje řídicí bit a vrátí řízení hlavnímu programu. Operace jsou synchronní, takže během jejich provádění se hlavní smyčka neprovádí.
 
 
 ## Architektura ovládání a klávesnice
 
-Namísto původně zamýšleného rotačního enkodéru využívá systém dvě odporové klávesnice ADKeyboard v3 napojené na ADC vstupy Raspberry Pi Pico W:
+Namísto původně zamýšleného rotačního enkodéru využívá finální zařízení jednu odporovou klávesnici **ADKeyboard v3** připojenou na `ADC0` (GP26) a pět samostatných tlačítek připojených na digitální vstupy GPIO mikrokontroléru Raspberry Pi Pico W:
 
-- **Klávesnice 1** => Obsluhuje primární funkce pro každodenní poslech:
+- **ADKeyboard v3** => Obsluhuje primární funkce pro každodenní poslech:
   - ***Volume UP*** (`žluté tlačítko`) / ***Volume DOWN*** (`červené tlačítko`) pro úpravu hlasitosti.
-  - ***Station UP*** (`zelené tlačítko`) / ***Station DOWN*** (`modré tlačítko`) pro vyhledávání a ladění stanic (`si4703SeekUp` / `si4703SeekDown`).
-  - ***MUTE*** (`černé tlačítko`) pro okamžité ztlumení či obnovení zvuku.
-   
-- **Samostatná tlačítka*** => Služby pro správu předvoleb a navigaci v seznamu:
-- ***List UP*** (`červené tlačítko`) / ***List DOWN*** (`žluté tlačítko`) pro procházení uložených stanic.
-  - ***SAVE*** (`modré tlačítko`) pro uložení aktuálně naladěné stanice do paměti.
-  - ***CHOOSE*** (`bílé tlačítko`) pro potvrzení a přeladění na vybranou předvolbu.
-  - ***BACK*** (`zelené tlačítko`) pro opuštění režimu procházení seznamu předvoleb.
+  - ***Station UP*** (`zelené tlačítko`) / ***Station DOWN*** (`modré tlačítko`) pro automatické vyhledávání stanic (`si4703SeekUp` / `si4703SeekDown`).
+  - ***MUTE*** (`černé tlačítko`) pro okamžité ztlumení nebo obnovení zvuku.
+
+- **Samostatná tlačítka** => Slouží pro správu předvoleb a navigaci v seznamu:
+  - ***List UP*** (`červené tlačítko`, GP3) / ***List DOWN*** (`žluté tlačítko`, GP12) pro procházení uložených stanic.
+  - ***BACK*** (`zelené tlačítko`, GP15) pro opuštění režimu procházení.
+  - ***SAVE*** (`modré tlačítko`, GP14) pro uložení aktuálně vybraných hodnot stanice a frekvence do seznamu předvoleb v RAM.
+  - ***CHOOSE*** (`bílé tlačítko`, GP13) pro potvrzení výběru a přeladění na zvolenou předvolbu.
+
 
 ## Hlavní smyčka a časování
 
-Program běží v optimalizované neblokující smyčce s periodou hlavního cyklu 50 ms (`time.sleep(0.05)`):
+Program běží v periodické hlavní smyčce s prodlevou 50 ms (`time.sleep(0.05)`). Ne všechny operace jsou neblokující: funkce ladění a vyhledávání stanic čekají synchronně na dokončení operace tuneru.
 
-1. **Čtení vstupů a RDS:** Vstupy z klávesnic jsou vyhodnocovány s intervalem ošetření akcí (`keyPressInterval = 200 ms`). V hlavním režimu probíhá periodické dotazování RDS dat každých 150 ms (`rdsPollInterval_ms = 150`) pomocí funkce `si4703PollStationName()`, což umožňuje plynulou aktualizaci názvu stanice na displeji.
+1. **Čtení vstupů:** Funkce `getKey()` se volá, jakmile od předchozí kontroly uplyne alespoň `keyPressInterval = 200 ms`. Nejprve se načte ADKeyboard v3 na ADC0 a při absenci stisku se zkontrolují samostatná tlačítka na GPIO. V modulu `adkeyboard.py` není v aktuální podobě implementováno časové odrušení zákmitů.
 
-2. **Správa předvoleb:** Seznam stanic (`stations`) je dynamicky udržován a automaticky řazen vzestupně podle frekvence. Výchozí paměť obsahuje přednastavené stanice (např. KISS na 88.3 MHz a EVROPA 2 na 105.5 MHz).
+2. **Aktualizace RDS a displeje:** V běžném režimu se po uplynutí alespoň `rdsPollInterval_ms = 150 ms` volá `update_display()`, která načte aktuální frekvenci, dostupná RDS data a hlasitost a následně překreslí displej. Skutečný interval může být delší, pokud hlavní smyčku zdržuje jiná synchronní operace. Během procházení předvoleb (`listIsActive = True`) se tato pravidelná aktualizace neprovádí.
 
-3. **Vizuální zpětná vazba:** Displej Nokia 5110 okamžitě reaguje na změny stavu, přičemž stav FM modulu, aktuální frekvence, síť předvoleb a indikátor hlasitosti (či nápis `MUTE`) jsou přehledně vykreslovány v grafických blocích.
+3. **Ladění a vyhledávání:** Funkce SEEK a TUNE kontrolují registr `STATUSRSSI` v intervalu 20 ms a čekají nejvýše 5 sekund. Během této synchronní operace je hlavní smyčka pozastavena.
+
+4. **Správa předvoleb:** Seznam `stations` je uložen v operační paměti RAM a automaticky řazen vzestupně podle frekvence. Po spuštění obsahuje výchozí položky KISS (88,3 MHz) a EVROPA 2 (105,5 MHz). Změny provedené tlačítkem SAVE se v aktuálním programu neukládají do trvalé paměti a po restartu se ztratí.
+
+5. **Vizuální zpětná vazba:** Displej Nokia 5110 zobrazuje stav přijímače, aktuální frekvenci, název stanice, hlasitost nebo indikaci `MUTE`. Při procházení předvoleb zobrazuje právě vybranou položku, nikoliv celý seznam stanic.
+
+
+### Časování
+
+| Činnost | Způsob provedení | Interval / limit | Poznámka |
+| :--- | :--- | :--- | :--- |
+| **Hlavní smyčka** | Periodická smyčka | 50 ms | `time.sleep(0.05)` |
+| **Kontrola tlačítek** | Periodická kontrola | 200 ms | `keyPressInterval` |
+| **Aktualizace RDS a displeje** | Periodické dotazování | 150 ms | Pouze mimo procházení předvoleb |
+| **Kontrola dokončení SEEK/TUNE** | Čtení registru `STATUSRSSI` | 20 ms | Opakuje se do nastavení `STC` |
+| **Maximální čekání SEEK/TUNE** | Časový limit | 5 s | Po limitu se operace ukončí |
+| **I2C komunikace se Si4703** | Sběrnice I2C | 100 kHz | Nastavení v `si4703Init()` |
 
 
 ## Testování
 
 ### Tlačítka
+
+Obsluha finální kombinace klávesnice ADKeyboard v3 a pěti samostatných tlačítek je integrována v `main.py`. Soubor `test_encoder.py` souvisí s původně zamýšleným rotačním enkodérem KY-040 a nepředstavuje test finálního ovládání.
 
 Program na testování tlačítek naleznete _[`zde`](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/test/test_encoder.py)_
 
@@ -466,16 +431,6 @@ V prostředí Wokwi bylo vytvořeno zapojení všech používaných komponent a 
 **Odkaz na simulaci naleznete _[`zde`](https://wokwi.com/projects/480485965769085953)_**
 
 
-## Časování
-
-| Činnost | Způsob provedení | Interval | Cíl |
-| :--- | :--- | :--- | :--- |
-| **Čtení enkodéru (KY-040)** | Hlavní smyčka / IRQ | 10–20 ms | Plynulá detekce otáčení hřídele bez ztráty kroků |
-| **Ošetření zákmitů tlačítka (Debounce)** | Softwarová detekce / Časové razítko | ~50 ms okno | Zamezení vícenásobného spuštění (double-triggering) při stisku |
-| **Obnovení displeje (Nokia 5110)** | Periodická smyčka | Při změně / cca 100 ms | Vizuální zpětná vazba bez blikání displeje |
-| **Čtení tuneru (Si4703 / RDS)** | Periodické dotazování | ~300–500 ms | Aktualizace stavu ladění, signálu a názvu stanice přes I2C |
-
-
 ## Použité knihovny a verze MicroPythonu
 
 - **Verze MicroPythonu:** `v1.28.0` (využité prostředí ve Wokwi: `micropython-20260406-v1.28.0`)
@@ -500,13 +455,13 @@ Fyzické rozhraní digitálního FM přijímače využívá několik základníc
 
 ### Popis ovládacích prvků
 
-Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výchozí frekvence a hlasitost. Chod zařízení řídí dvě klávesnice připojené na analogové vstupy (`ADC0` a `ADC1`). První klávesnice obstarává běžný poslech a ladění, zatímco druhá spravuje seznam uložených předvoleb.
+Po spuštění zařízení se inicializuje FM tuner a na displeji se zobrazí aktuálně naladěná frekvence a hlasitost. Ovládání zajišťuje jedna odporová klávesnice ADKeyboard v3 připojená na analogový vstup `ADC0` (GP26) a pět samostatných tlačítek připojených na digitální vstupy GPIO. První skupina ovládá běžný poslech a ladění, druhá slouží ke správě uložených předvoleb.
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis_desky.png)
 
 ## Ovládání a funkce tlačítek
 
-Ovládání digitálního FM přijímače zajišťuje jedna klávesnice ADKeyboard v3 a 5 samostatných tlačítek na nepájivém poli (představuje druhou klávesnici), které jsou připojeny k analogovým či digitálním vstupům Raspberry Pi Pico W. První klávesnice umožňuje ovládat hlasitost, vyhledávat rozhlasové stanice a ztlumit zvuk. Druhá klávesnice slouží k ukládání stanic do předvoleb a následné navigaci v jejich seznamu.
+Ovládání digitálního FM přijímače zajišťuje jedna odporová klávesnice ADKeyboard v3 a pět samostatných tlačítek na nepájivém poli. Klávesnice ADKeyboard v3 je připojena k analogovému vstupu `ADC0` (GP26) a slouží k regulaci hlasitosti, vyhledávání stanic a funkci MUTE. Samostatná tlačítka jsou připojena k digitálním vstupům GPIO a slouží k navigaci v seznamu předvoleb, ukládání stanic a potvrzení nebo opuštění výběru.
 
 ### Primární ovládání
 
@@ -538,7 +493,7 @@ Pro okamžité ztlumení přehrávaného zvuku slouží tlačítko ***MUTE*** (`
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis%20tla%C4%8D%C3%ADtek.png)
 
 - ***List UP*** (`červené tlačítko`) / ***List DOWN*** (`žluté tlačítko`): Slouží k procházení (listování) v seznamu uložených stanic (`stations`) bez okamžitého přeladění.
-- ***SAVE*** (`modré tlačítko`): Uloží aktuálně naladěnou stanici a její název do paměti přístroje (automaticky se řadí vzestupně podle frekvence).
+- ***SAVE*** (`modré tlačítko`): Uloží stanici a frekvenci aktuálně uloženou v proměnných programu do seznamu předvoleb v operační paměti RAM. Položky jsou řazeny vzestupně podle frekvence; po restartu programu se nově uložené položky ztratí.
 - ***CHOOSE*** (`bílé tlačítko`): Potvrdí a provede okamžité přeladění rádia na vybranou stanici ze seznamu předvoleb.
 - ***BACK*** (`zelené tlačítko`): Slouží k opuštění režimu procházení seznamu stanic a návratu do výchozího zobrazení.
 
@@ -551,14 +506,14 @@ K procházení uložených rozhlasových stanic slouží tlačítka ***List UP**
 
 #### *Ukládání rozhlasových stanic*
 
-Pokud uživatel naladí stanici, kterou chce poslouchat i v budoucnu, může ji uložit do seznamu předvoleb pomocí tlačítka ***SAVE*** (`modré tlačítko` na druhé klávesnici). Do seznamu se uloží aktuálně naladěná frekvence včetně dostupného názvu stanice. Uložené stanice jsou automaticky řazeny vzestupně podle frekvence, což usnadňuje jejich pozdější vyhledávání.
+Pokud uživatel naladí stanici, kterou chce mít dostupnou v seznamu předvoleb, může ji přidat tlačítkem ***SAVE*** (`modré tlačítko`). Program uloží frekvenci a dostupný název stanice do seznamu `stations` v operační paměti RAM. Pokud není dostupný název z RDS nebo má stanice označení `MANUAL`, použije se jako název text s frekvencí (například `98.7 MHz`). Stanice jsou automaticky řazeny vzestupně podle frekvence. Pokud již seznam obsahuje stejnou frekvenci, aktualizuje se její název. Při stisknutí SAVE během procházení předvoleb se ukládají hodnoty právě uložené v proměnných `station` a `frequency`, které v tomto režimu představují vybranou položku. Uložené změny nejsou zapisovány do trvalé paměti, a po restartu programu se proto ztratí.
 
 
 #### *Výběr stanice a návrat do hlavního zobrazení*
 
 Po nalezení požadované stanice lze výběr potvrdit tlačítkem ***CHOOSE*** (`bílé tlačítko`). Tím dojde k přeladění přijímače na frekvenci vybrané stanice. Pokud uživatel nechce pokračovat v procházení seznamu předvoleb, může stisknout tlačítko ***BACK*** (`zelené tlačítko`), které ukončí režim procházení a vrátí zařízení do výchozího zobrazení rádia.
 
-Rozdělení ovládání mezi dvě samostatné klávesnice umožňuje oddělit funkce potřebné pro běžný poslech od správy uložených rozhlasových stanic. Ovládání zařízení tak zůstává přehledné a umožňuje pohodlnou regulaci hlasitosti, vyhledávání stanic i práci s uloženými předvolbami.
+Rozdělení ovládání mezi odporovou klávesnici a pět samostatných tlačítek odděluje funkce potřebné pro běžný poslech od správy uložených rozhlasových stanic. Ovládání tak umožňuje regulaci hlasitosti, vyhledávání stanic i práci s předvolbami. Při procházení seznamu se výběr mění bez okamžitého přeladění; skutečné přeladění provede až tlačítko `CHOOSE`. Funkce `BACK` vrátí zobrazení k aktuálně naladěné stanici.
 
 
 ### Video ukázka
