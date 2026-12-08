@@ -290,6 +290,8 @@ Fyzické rozhraní digitálního FM přijímače využívá několik základníc
 
 Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výchozí frekvence a hlasitost. Chod zařízení řídí dvě klávesnice připojené na analogové vstupy (`ADC0` a `ADC1`). První klávesnice obstarává běžný poslech a ladění, zatímco druhá spravuje seznam uložených předvoleb.
 
+![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis%20desky.png)
+
 ### Ovládání a funkce tlačítek
 
 #### Klávesnice 1 (Primární ovládání – pin `GP26`)
