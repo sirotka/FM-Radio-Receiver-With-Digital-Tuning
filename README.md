@@ -302,7 +302,29 @@ Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výc
 - ***Zelené tlačítko (Station UP) / Modré tlačítko (Station DOWN):*** Slouží k automatickému vyhledávání a ladění stanic (`Seek Up` / `Seek Down`) v celém FM pásmu.
 - ***Černé tlačítko (MUTE):*** Slouží k okamžitému ztlumení audia nebo jeho obnovení na původní hodnotu hlasitosti.
 
-#### Správa předvoleb
+### Podrobnější popis
+
+#### Ovládání klávesnic
+
+Ovládání digitálního FM přijímače zajišťují dvě odporové klávesnice ADKeyboard v3, které jsou připojeny k analogovým vstupům Raspberry Pi Pico W. Každá klávesnice má vlastní sadu pěti tlačítek a slouží k jinému účelu. První klávesnice umožňuje ovládat hlasitost, vyhledávat rozhlasové stanice a ztlumit zvuk. Druhá klávesnice slouží k ukládání stanic do předvoleb a následné navigaci v jejich seznamu.
+
+
+#### Nastavení hlasitosti
+
+Hlasitost přehrávaného zvuku lze upravovat pomocí tlačítek ***Volume UP*** (`žluté tlačítko`) a ***Volume DOWN*** (`červené tlačítko`). Každým stisknutím se hlasitost zvýší nebo sníží o jeden stupeň v rozsahu 0–15. Aktuální nastavená hodnota se průběžně zobrazuje na LCD displeji.
+
+
+#### Vyhledávání rozhlasových stanic
+
+K automatickému vyhledávání rozhlasových stanic slouží tlačítka ***Station UP*** (`zelené tlačítko`) a ***Station DOWN*** (`modré tlačítko`). Jejich stisknutím se spustí automatické ladění směrem nahoru nebo dolů v FM pásmu pomocí funkcí `si4703SeekUp` a `si4703SeekDown`. Přijímač následně vyhledá nejbližší dostupnou rozhlasovou stanici v požadovaném směru.
+
+
+#### Ztlumení zvuku
+
+Pro okamžité ztlumení přehrávaného zvuku slouží tlačítko ***MUTE*** (`černé tlačítko`). Jeho stisknutím dojde k nastavení hlasitosti na hodnotu 0, přičemž původní úroveň hlasitosti je zachována pro její následné obnovení. Opětovným stisknutím tlačítka MUTE se zvuk obnoví na předchozí hodnotu. Režim MUTE se zároveň automaticky ukončí při použití tlačítek pro zvýšení nebo snížení hlasitosti.
+
+
+### Správa předvoleb
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis%20tla%C4%8D%C3%ADtek.png)
 
@@ -310,6 +332,24 @@ Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výc
 - ***Modré tlačítko (SAVE):*** Uloží aktuálně naladěnou stanici a její název do paměti přístroje (automaticky se řadí vzestupně podle frekvence).
 - ***Bílé tlačítko (CHOOSE):*** Potvrdí a provede okamžité přeladění rádia na vybranou stanici ze seznamu předvoleb.
 - ***Zelené tlačítko (BACK):*** Slouží k opuštění režimu procházení seznamu stanic a návratu do výchozího zobrazení.
+
+
+#### Procházení seznamu předvoleb
+
+K procházení uložených rozhlasových stanic slouží tlačítka ***List UP*** (`červené tlačítko`) a ***List DOWN*** (`žluté tlačítko`) na druhé klávesnici. Pomocí těchto tlačítek se uživatel pohybuje mezi jednotlivými položkami seznamu uložených stanic. Během procházení nedochází k okamžitému přeladění přijímače, takže právě přehrávaná stanice zůstává beze změny.
+
+
+#### Ukládání rozhlasových stanic
+
+Pokud uživatel naladí stanici, kterou chce poslouchat i v budoucnu, může ji uložit do seznamu předvoleb pomocí tlačítka ***SAVE*** (`modré tlačítko` na druhé klávesnici). Do seznamu se uloží aktuálně naladěná frekvence včetně dostupného názvu stanice. Uložené stanice jsou automaticky řazeny vzestupně podle frekvence, což usnadňuje jejich pozdější vyhledávání.
+
+
+#### Výběr stanice a návrat do hlavního zobrazení
+
+Po nalezení požadované stanice lze výběr potvrdit tlačítkem ***CHOOSE*** (`bílé tlačítko`). Tím dojde k přeladění přijímače na frekvenci vybrané stanice. Pokud uživatel nechce pokračovat v procházení seznamu předvoleb, může stisknout tlačítko ***BACK*** (`zelené tlačítko`), které ukončí režim procházení a vrátí zařízení do výchozího zobrazení rádia.
+
+Rozdělení ovládání mezi dvě samostatné klávesnice umožňuje oddělit funkce potřebné pro běžný poslech od správy uložených rozhlasových stanic. Ovládání zařízení tak zůstává přehledné a umožňuje pohodlnou regulaci hlasitosti, vyhledávání stanic i práci s uloženými předvolbami.
+
 
 ### Video ukázka
 _[`Česky`](https://youtu.be/ILbMItslnFw)_
