@@ -350,15 +350,23 @@ Rozdělení ovládání mezi dvě samostatné klávesnice umožňuje oddělit fu
 
 
 ### Video ukázka
-_[`Česky`](https://youtu.be/ILbMItslnFw)_
-_[`Rusky`](https://youtu.be/LVZH6REYgMs)_
 
 <div align="center">
-  <a href="https://www.youtube.com/watch?v=QMtP-8n-iPY">
-    <img src="https://img.youtube.com/vi/QMtP-8n-iPY/maxresdefault.jpg" alt="Video návod" width="600">
-    <p><i>▶ Kliknutím spustíte video návod na YouTube </i></p>
+  <a href="https://www.youtube.com/watch?v=ILbMItslnFw">
+    <img src="https://img.youtube.com/vi/ILbMItslnFw/maxresdefault.jpg" alt="Video návod – česká verze" width="600">
+    <p><i>▶ Kliknutím spustíte video návod v českém jazyce</i></p>
   </a>
 </div>
+
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=LVZH6REYgMs">
+    <img src="https://img.youtube.com/vi/LVZH6REYgMs/maxresdefault.jpg" alt="Video návod – ruská verze" width="600">
+    <p><i>▶ Kliknutím spustíte video návod v ruském jazyce</i></p>
+  </a>
+</div>
+
+_[`Česky`](https://youtu.be/ILbMItslnFw)_
+_[`Rusky`](https://youtu.be/LVZH6REYgMs)_
 
 # Poster
 
