@@ -57,7 +57,7 @@ pico-fm-radio/
 
 # Hardwarový popis
 
-Zařízení bylo oživeno a testováno na rozšiřující desce **DFRobot Pico Gravity Board** osazené mikrokontrolérem **Raspberry Pi Pico W**. Tato deska obsahuje mimo jiné analogové vstupy a pinové lišty, které byly využity pro připojení periferií. Hlavními periferiemi jsou digitální FM tuner **Si4703** pro příjem rádiového signálu a grafický LCD displej **Nokia 5110** zajišťující vizuální zpětnou vazbu. Další zařízení byla připojena na analogové vstupy – konkrétně dvě klávesnice **ADKeyboard v3** (připojené na `ADC0` a `ADC1`), které slouží jako ovládací prvky pro regulaci hlasitosti, ladění stanic a správu předvoleb. Jako výstupní audio prvek a současně vestavěná anténa slouží sluchátka připojená přes **3,5mm jack**.
+Zařízení bylo oživeno a testováno na rozšiřující desce **DFRobot Pico Gravity Board** osazené mikrokontrolérem **Raspberry Pi Pico W**. Tato deska obsahuje mimo jiné analogové vstupy a pinové lišty, které byly využity pro připojení jednotlivých periferií. Hlavními periferiemi jsou digitální FM tuner **Si4703** pro příjem rádiového signálu a grafický LCD displej **Nokia 5110 (84×48 pixelů)** zajišťující vizuální zpětnou vazbu a zobrazování aktuální frekvence, názvu stanice, hlasitosti a dalších stavových informací. Pro ovládání zařízení je využita jedna klávesnice **ADKeyboard v3** a druhá klávesnice v podobě 5 tlačítek připojených k nepájivému poli. Klávesnice slouží k regulaci hlasitosti, vyhledávání a ladění rozhlasových stanic, aktivaci režimu MUTE a správě uložených předvoleb. Jako výstupní audio prvek a současně anténa pro příjem FM signálu slouží sluchátka připojená prostřednictvím **3,5mm jack konektoru**.
 
 
 ## Schémata
@@ -107,13 +107,13 @@ Modul _[`ADKeyboard v3`](https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20P
 #### První klávesnice
 - ***Tlačítka 1 a 2 (Volume UP a Volume DOWN)***: Slouží k přímé úpravě hlasitosti v registru tuneru s okamžitou odezvou na obrazovce.
 - ***Tlačítka 3 a 4 (Station DOWN a Station UP)***: Slouží k přeladění na nejbližší nižší, respetive vyšší, stanici.
-- ***Tlačítko 5 (Mute)***: Slouží k vypnutí a opětovnému zapnutí hlasitosti rádia.
+- ***Tlačítko 5 (MUTE)***: Slouží k vypnutí a opětovnému zapnutí hlasitosti rádia.
 - 
 #### Samostatná tlačítka
 - ***Tlačítka 1 a 2 (List UP a List DOWN)***: Slouží k listování v seznamu uložených stanic. Samotný posun kurzoru ještě nemění frekvenci, dokud uživatel volbu nepotvrdí.
-- ***Tlačítko 3 (Choose)***: Přeladí rádio na právě vybranou stanici v seznamu.
-- ***Tlačítko 4 (Save)***: Uloží právě naladěnou stanici do seznamu stanic.
-- ***Tlačítko 5 (Back)***: Slouží k vystoupení ze seznamu uložených stanic.
+- ***Tlačítko 3 (CHOOSE)***: Přeladí rádio na právě vybranou stanici v seznamu.
+- ***Tlačítko 4 (SAVE)***: Uloží právě naladěnou stanici do seznamu stanic.
+- ***Tlačítko 5 (BACK)***: Slouží k vystoupení ze seznamu uložených stanic.
 
 
 ### _Uživatelské rozhraní_
