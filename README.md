@@ -164,9 +164,9 @@ Vizuální zpětnou vazbu obstarává LCD displej _[`Nokia 5110`]()_ (84×48 pix
 | :--- | :--- | :--- | :--- |
 | List UP | GP3 | Blok **Digital** (Pin GP3 / D) | Digitální vstup pro detekci stisku |
 | List DOWN | GP12 | Blok **Digital** (Pin GP12 / D) | Digitální vstup pro detekci stisku |
-| Choose | GP15 | Blok **Digital** (Pin GP15 / D) | Digitální vstup pro detekci stisku |
-| Save | GP14 | Blok **Digital** (Pin GP14 / D) | Digitální vstup pro detekci stisku |
-| Back | GP13 | Blok **Digital** (Pin GP13 / D) | Digitální vstup pro detekci stisku |
+| CHOOSE | GP13 | Blok **Digital** (Pin GP15 / D) | Digitální vstup pro detekci stisku |
+| SAVE | GP14 | Blok **Digital** (Pin GP14 / D) | Digitální vstup pro detekci stisku |
+| BACK | GP15 | Blok **Digital** (Pin GP13 / D) | Digitální vstup pro detekci stisku |
 
 
 # Softwarový popis
@@ -414,7 +414,9 @@ Namísto původně zamýšleného rotačního enkodéru využívá systém dvě 
 Program běží v optimalizované neblokující smyčce s periodou hlavního cyklu 50 ms (`time.sleep(0.05)`):
 
 1. **Čtení vstupů a RDS:** Vstupy z klávesnic jsou vyhodnocovány s intervalem ošetření akcí (`keyPressInterval = 200 ms`). V hlavním režimu probíhá periodické dotazování RDS dat každých 150 ms (`rdsPollInterval_ms = 150`) pomocí funkce `si4703PollStationName()`, což umožňuje plynulou aktualizaci názvu stanice na displeji.
+
 2. **Správa předvoleb:** Seznam stanic (`stations`) je dynamicky udržován a automaticky řazen vzestupně podle frekvence. Výchozí paměť obsahuje přednastavené stanice (např. KISS na 88.3 MHz a EVROPA 2 na 105.5 MHz).
+
 3. **Vizuální zpětná vazba:** Displej Nokia 5110 okamžitě reaguje na změny stavu, přičemž stav FM modulu, aktuální frekvence, síť předvoleb a indikátor hlasitosti (či nápis `MUTE`) jsou přehledně vykreslovány v grafických blocích.
 
 
