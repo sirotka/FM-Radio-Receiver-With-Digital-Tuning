@@ -294,12 +294,18 @@ Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výc
 
 ### Ovládání a funkce tlačítek
 
-#### Klávesnice 1 (Primární ovládání – pin `GP26`)
+#### Primární ovládání
+
+![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis%20ADKeyboard.png)
+
 - **Tlačítka Volume UP / Volume DOWN:** Slouží k postupné regulaci hlasitosti v rozsahu 0–15 s okamžitou vizuální odezvou na displeji (sloupcový graf / číselný údaj). Stiskem tlačítek hlasitosti se zároveň automaticky ruší režim `MUTE`.
 - **Tlačítka Station UP / Station DOWN:** Slouží k automatickému vyhledávání a ladění stanic (`Seek Up` / `Seek Down`) v celém FM pásmu.
 - **Tlačítko Mute:** Slouží k okamžitému ztlumení audia (nastavení hlasitosti na 0) nebo jeho obnovení na původní hodnotu.
 
-#### Klávesnice 2 (Správa předvoleb – `GP27`)
+#### Správa předvoleb
+
+![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis%20tla%C4%8D%C3%ADtek.png)
+
 - **Tlačítka List UP / List DOWN:** Slouží k procházení (listování) v seznamu uložených stanic (`stations`) bez okamžitého přeladění.
 - **Tlačítko Save:** Uloží aktuálně naladěnou stanici a její název do paměti přístroje (automaticky se řadí vzestupně podle frekvence).
 - **Tlačítko Choose:** Potvrdí a provede okamžité přeladění rádia na vybranou stanici ze seznamu předvoleb.
