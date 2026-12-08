@@ -281,8 +281,8 @@ V prostředí Wokwi bylo vytvořeno zapojení všech používaných komponent a 
 
 Fyzické rozhraní digitálního FM přijímače využívá několik základních prvků:
 
-- **LCD displej Nokia 5110 (84×48 pixelů):** Slouží k přehlednému zobrazení aktuálního stavu FM modulu, právě naladěné frekvence v MHz, názvu stanice (získaného přes RDS nebo ze seznamu předvoleb), stavu hlasitosti či indikace MUTE.
-- **Dvě odporové klávesnice ADKeyboard v3 (10 tlačítek celkem):** Slouží k plynulé navigaci, ovládání hlasitosti, ladění stanic a správě uložených předvoleb.
+- **LCD displej Nokia 5110 (84×48 pixelů):** Slouží k přehlednému zobrazení aktuálního stavu FM modulu, právě naladěné frekvence v MHz, názvu stanice (získaného přes RDS nebo ze seznamu předvoleb), úrovně hlasitosti či indikace režimu MUTE.
+- **Dvě odporové klávesnice ADKeyboard v3 (10 tlačítek celkem):** Slouží k plynulé navigaci, ovládání hlasitosti, vyhledávání stanic a správě uložených předvoleb.
 - **Raspberry Pi Pico W:** Řídicí mikrokontrolér obstarávající logiku, komunikaci s tunerem, obsluhu periferií a neblokující časování.
 - **3,5mm jack se sluchátky:** Slouží jako audio výstup a současně jako vestavěná anténa pro příjem FM signálu.
 
@@ -298,19 +298,18 @@ Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výc
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis_ADKeyboard.png)
 
-- **Tlačítka Volume UP / Volume DOWN:** Slouží k postupné regulaci hlasitosti v rozsahu 0–15 s okamžitou vizuální odezvou na displeji (sloupcový graf / číselný údaj). Stiskem tlačítek hlasitosti se zároveň automaticky ruší režim `MUTE`.
-- **Tlačítka Station UP / Station DOWN:** Slouží k automatickému vyhledávání a ladění stanic (`Seek Up` / `Seek Down`) v celém FM pásmu.
-- **Tlačítko Mute:** Slouží k okamžitému ztlumení audia (nastavení hlasitosti na 0) nebo jeho obnovení na původní hodnotu.
+- ***Žluté tlačítko (Volume UP) / Červené tlačítko (Volume DOWN):*** Slouží k postupné regulaci hlasitosti v rozsahu 0–15 s okamžitou vizuální odezvou na displeji (sloupcový graf / číselný údaj). Stiskem tlačítek hlasitosti se zároveň automaticky ruší režim `MUTE`.
+- ***Zelené tlačítko (Station UP) / Modré tlačítko (Station DOWN):*** Slouží k automatickému vyhledávání a ladění stanic (`Seek Up` / `Seek Down`) v celém FM pásmu.
+- ***Černé tlačítko (MUTE):*** Slouží k okamžitému ztlumení audia nebo jeho obnovení na původní hodnotu hlasitosti.
 
 #### Správa předvoleb
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis%20tla%C4%8D%C3%ADtek.png)
 
-- **Tlačítka List UP / List DOWN:** Slouží k procházení (listování) v seznamu uložených stanic (`stations`) bez okamžitého přeladění.
-- **Tlačítko Save:** Uloží aktuálně naladěnou stanici a její název do paměti přístroje (automaticky se řadí vzestupně podle frekvence).
-- **Tlačítko Choose:** Potvrdí a provede okamžité přeladění rádia na vybranou stanici ze seznamu předvoleb.
-- **Tlačítko Back:** Slouží k opuštění režimu procházení seznamu stanic a návratu do výchozího zobrazení.
-
+- ***Červené tlačítko (List UP) / Žluté tlačítko (List DOWN):*** Slouží k procházení (listování) v seznamu uložených stanic (`stations`) bez okamžitého přeladění.
+- ***Modré tlačítko (SAVE):*** Uloží aktuálně naladěnou stanici a její název do paměti přístroje (automaticky se řadí vzestupně podle frekvence).
+- ***Bílé tlačítko (CHOOSE):*** Potvrdí a provede okamžité přeladění rádia na vybranou stanici ze seznamu předvoleb.
+- ***Zelené tlačítko (BACK):*** Slouží k opuštění režimu procházení seznamu stanic a návratu do výchozího zobrazení.
 
 ### Video ukázka
 _[`Česky`](https://youtu.be/ILbMItslnFw)_
