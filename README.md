@@ -300,9 +300,9 @@ Ovládání digitálního FM přijímače zajišťuje jedna klávesnice ADKeyboa
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis_ADKeyboard.png)
 
-- ***Žluté tlačítko (Volume UP) / Červené tlačítko (Volume DOWN):*** Slouží k postupné regulaci hlasitosti v rozsahu 0–15 s okamžitou vizuální odezvou na displeji (sloupcový graf / číselný údaj). Stiskem tlačítek hlasitosti se zároveň automaticky ruší režim `MUTE`.
-- ***Zelené tlačítko (Station UP) / Modré tlačítko (Station DOWN):*** Slouží k automatickému vyhledávání a ladění stanic (`Seek Up` / `Seek Down`) v celém FM pásmu.
-- ***Černé tlačítko (MUTE):*** Slouží k okamžitému ztlumení audia nebo jeho obnovení na původní hodnotu hlasitosti.
+- ***Volume UP*** (`žluté tlačítko`) / ***Volume DOWN*** (`červené tlačítko`): Slouží k postupné regulaci hlasitosti v rozsahu 0–15 s okamžitou vizuální odezvou na displeji (sloupcový graf / číselný údaj). Stiskem tlačítek hlasitosti se zároveň automaticky ruší režim `MUTE`.
+- ***Station UP*** (`zelené tlačítko`) / ***Station DOWN*** (`modré tlačítko`): Slouží k automatickému vyhledávání a ladění stanic (`Seek Up` / `Seek Down`) v celém FM pásmu.
+- ***MUTE*** (`černé tlačítko`): Slouží k okamžitému ztlumení audia nebo jeho obnovení na původní hodnotu hlasitosti.
 
 ### Podrobnější popis
 
@@ -321,14 +321,14 @@ K automatickému vyhledávání rozhlasových stanic slouží tlačítka ***Stat
 Pro okamžité ztlumení přehrávaného zvuku slouží tlačítko ***MUTE*** (`černé tlačítko`). Jeho stisknutím dojde k nastavení hlasitosti na hodnotu 0, přičemž původní úroveň hlasitosti je zachována pro její následné obnovení. Opětovným stisknutím tlačítka MUTE se zvuk obnoví na předchozí hodnotu. Režim MUTE se zároveň automaticky ukončí při použití tlačítek pro zvýšení nebo snížení hlasitosti.
 
 
-## Správa předvoleb
+### Správa předvoleb
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis%20tla%C4%8D%C3%ADtek.png)
 
-- ***Červené tlačítko (List UP) / Žluté tlačítko (List DOWN):*** Slouží k procházení (listování) v seznamu uložených stanic (`stations`) bez okamžitého přeladění.
-- ***Modré tlačítko (SAVE):*** Uloží aktuálně naladěnou stanici a její název do paměti přístroje (automaticky se řadí vzestupně podle frekvence).
-- ***Bílé tlačítko (CHOOSE):*** Potvrdí a provede okamžité přeladění rádia na vybranou stanici ze seznamu předvoleb.
-- ***Zelené tlačítko (BACK):*** Slouží k opuštění režimu procházení seznamu stanic a návratu do výchozího zobrazení.
+- ***List UP*** (`červené tlačítko`) / ***List DOWN*** (`žluté tlačítko`): Slouží k procházení (listování) v seznamu uložených stanic (`stations`) bez okamžitého přeladění.
+- ***SAVE*** (`modré tlačítko`): Uloží aktuálně naladěnou stanici a její název do paměti přístroje (automaticky se řadí vzestupně podle frekvence).
+- ***CHOOSE*** (`bílé tlačítko`): Potvrdí a provede okamžité přeladění rádia na vybranou stanici ze seznamu předvoleb.
+- ***BACK*** (`zelené tlačítko`): Slouží k opuštění režimu procházení seznamu stanic a návratu do výchozího zobrazení.
 
 ### Podrobnější popis
 
