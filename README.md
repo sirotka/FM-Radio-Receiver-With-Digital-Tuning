@@ -178,6 +178,30 @@ Digitálního FM přijímače je naprogramován v jazyce **MicroPython** s důra
 Zdrojový kód je rozdělen do několika samostatných souborů v kořenovém adresaři projektu:
 
 - **`main.py`** – Hlavní aplikační skript. Obsahuje inicializaci periferií, správu předvoleb stanic, hlavní obslužnou smyčku (`while True`) a logiku zpracování pokynů z obou klávesnic.
+
+```mermaid
+flowchart TB
+    A["POČÁTEK<br/>Spuštění hlavní aplikace"] --> B["Inicializace periferií<br/>LCD, ADC0, GPIO, Si4703"]
+
+    B --> C["Nastavení výchozích hodnot<br/>Frekvence 98,7 MHz<br/>Hlasitost 8"]
+
+    C --> D["RADIO<br/>Běžný režim rádia"]
+
+    D -->|Volume UP / Volume DOWN| D
+    D -->|Station UP / Station DOWN| D
+    D -->|MUTE| D
+    D -->|SAVE| D
+
+    D -->|List UP / List DOWN| E["BROWSE<br/>Procházení předvoleb"]
+
+    E -->|List UP / List DOWN| E
+    E -->|SAVE| E
+    E -->|Volume / Station / MUTE| E
+
+    E -->|CHOOSE - potvrzení předvolby| D
+    E -->|BACK - návrat do hlavního zobrazení| D
+```
+
   
 - **`nokia5110.py`** – Ovladač grafického LCD displeje Nokia 5110. Zajišťuje SPI komunikaci, správu grafického bufferu (`framebuf`) a vykreslování hlavního rozhraní včetně stavových řádků, frekvence, názvu stanice v inverzním rámečku a dynamického ukazatele hlasitosti.
   
