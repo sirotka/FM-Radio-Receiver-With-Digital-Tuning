@@ -10,19 +10,20 @@
 
 # Teoretický popis
 
-Běžné analogové FM přijímače postrádají přesné digitální ladění frekvence, vizuální zpětnou vazbu o naladěné stanici, dekódování doplňkových textových informací a pohodlnou správu uložených předvoleb. Návrh digitálního rádia na rozšiřující desce DFRobot Pico Gravity Board vyžaduje přesnou časovou koordinaci mezi různými typy sběrnic a vstupů v reálném čase – konkrétně vyhodnocení stisků tlačítek s ošetřením zákmitů (debounce), obousměrnou komunikaci s tunerem Si4703 přes I2C sběrnici a plynulé vykreslování grafického rozhraní na LCD displeji Nokia 5110 přes SPI, aniž by docházelo ke zpoždění uživatelského rozhraní nebo výpadkům audio výstupu do sluchátek.
+Běžné analogové FM přijímače obvykle nenabízejí přesné digitální ladění frekvence, vizuální zpětnou vazbu o naladěné stanici, dekódování doplňkových textových informací ani pohodlnou správu uložených předvoleb. Tento projekt řeší uvedené funkce pomocí mikrokontroléru Raspberry Pi Pico W, digitálního FM tuneru Si4703 komunikujícího přes sběrnici I2C a grafického LCD displeje Nokia 5110 připojeného přes SPI. Uživatelské vstupy zajišťuje jedna odporová klávesnice ADKeyboard v3 připojená k ADC0 a pět samostatných tlačítek připojených k digitálním GPIO pinům.
 
-Tento projekt realizuje plně digitální FM přijímač postavený na mikrokontroléru Raspberry Pi Pico W (RP2040) naprogramovaném v jazyce MicroPython. Architektura systému přehledně odděluje obsluhu hardwarových vstupů od aktualizace grafického bufferu a řízení tuneru, což zajišťuje okamžitou a stabilní odezvu na uživatelské povely při zachování optimálního časování celého zařízení.
+Projekt realizuje digitální FM přijímač postavený na mikrokontroléru Raspberry Pi Pico W (RP2040) a naprogramovaný v jazyce MicroPython. Software je rozdělen do samostatných modulů pro obsluhu vstupů, řízení FM tuneru a vykreslování grafického rozhraní. Hlavní program pracuje v periodické smyčce; některé operace tuneru, zejména vyhledávání a přímé ladění stanic, jsou synchronní a během čekání na dokončení mohou hlavní smyčku dočasně pozastavit.
 
 ## Očekávané výsledky
 
 Cílem finálního zařízení je vytvořit plně funkční, stabilní a přenosný rozhlasový přijímač na platformě Raspberry Pi Pico W, který nabídne následující vlastnosti:
 
-* _**Spolehlivá hardwarová integrace:**_ Bezproblémová komunikace všech komponent na desce, včetně stabilního příjmu FM signálu přes tuner *Si4703* a využití sluchátkového kabelu jako vestavěné antény.
-* _**Intuitivní digitální ovládání:**_ Plynulé a citlivé ladění frekvence pomocí rotačního enkodéru *KY-040* doplněné o softwarové ošetření zákmity tlačítek (*debounce*) pro zamezení chybových stisků pro nastavení hlasitosti, volby stanic a potvrzení výběru.
-* _**Optimalizované grafické rozhraní bez přetékání:**_ Využití displeje *Nokia 5110*, který bude přehledně zobrazovat aktuální stav tuneru, frekvenci, název stanice v inverzním zvýrazněném rámečku a dynamický sloupcový graf hlasitosti.
-* _**Modulární a efektivní software:**_ Čistá struktura kódu rozdělená do samostatných logických modulů (ovládání displeje, enkodér, komunikace s tunerem).
-* _**Stabilní časování:**_ Dodržení plánu souběžnosti a neblokujících intervalů (rychlé čtení enkodéru, periodická aktualizace displeje a pravidelné dotazování RDS přes I2C), což zajiští okamžitou odezvu systému bez výpadků audio výstupu.
+* _**Příjem FM vysílání:**_ Digitální tuner *Si4703* umožňuje ladění v pásmu FM a poskytuje analogový audio výstup pro připojená sluchátka. Sluchátkový kabel současně slouží jako anténa.
+* _**Digitální ovládání:**_ Hlasitost a vyhledávání stanic se ovládají pomocí pěti tlačítek odporové klávesnice *ADKeyboard v3*. Dalších pět samostatných tlačítek slouží k procházení a správě seznamu předvoleb.
+* _**Grafické rozhraní:**_ Displej *Nokia 5110* (84 × 48 pixelů) zobrazuje stav přijímače, aktuální frekvenci, název stanice, hlasitost a indikaci režimu *MUTE*.
+* _**RDS:**_ Přijímač načítá dostupné RDS skupiny a z nich sestavuje název rozhlasové stanice (PS), který zobrazuje na displeji.
+* _**Modulární software:**_ Program je rozdělen do hlavního skriptu a samostatných modulů pro obsluhu klávesnice, displeje a FM tuneru.
+* _**Časování:**_ Hlavní smyčka má prodlevu 50 ms, kontrola uživatelských vstupů probíhá po 200 ms a aktualizace údajů z tuneru v běžném režimu po 150 ms. Ladění a vyhledávání stanic probíhá synchronně a může čekat na dokončení operace až 5 sekund.
 
 
 ### Hierarchická struktura repozitáře
@@ -57,14 +58,14 @@ pico-fm-radio/
 
 # Hardwarový popis
 
-Zařízení bylo oživeno a testováno na rozšiřující desce **DFRobot Pico Gravity Board** osazené mikrokontrolérem **Raspberry Pi Pico W**. Tato deska obsahuje mimo jiné analogové vstupy a pinové lišty, které byly využity pro připojení jednotlivých periferií. Hlavními periferiemi jsou digitální FM tuner **Si4703** pro příjem rádiového signálu a grafický LCD displej **Nokia 5110 (84×48 pixelů)** zajišťující vizuální zpětnou vazbu a zobrazování aktuální frekvence, názvu stanice, hlasitosti a dalších stavových informací. Pro ovládání zařízení je využita jedna klávesnice **ADKeyboard v3** a druhá klávesnice v podobě 5 tlačítek připojených k nepájivému poli. Klávesnice slouží k regulaci hlasitosti, vyhledávání a ladění rozhlasových stanic, aktivaci režimu MUTE a správě uložených předvoleb. Jako výstupní audio prvek a současně anténa pro příjem FM signálu slouží sluchátka připojená prostřednictvím **3,5mm jack konektoru**.
+Zařízení bylo oživeno a testováno na rozšiřující desce **DFRobot Pico Gravity Board** osazené mikrokontrolérem **Raspberry Pi Pico W**. Tato deska poskytuje analogové vstupy a pinové lišty využité pro připojení periferií. Hlavními periferiemi jsou digitální FM tuner **Si4703**, který komunikuje s mikrokontrolérem přes sběrnici I2C, a grafický LCD displej **Nokia 5110 (84 × 48 pixelů)** připojený přes rozhraní SPI. Pro ovládání zařízení slouží jedna odporová klávesnice **ADKeyboard v3** připojená k analogovému vstupu `ADC0` (GP26) a pět samostatných tlačítek připojených k digitálním vstupům GPIO 3, 12, 15, 14 a 13. První skupina tlačítek ovládá hlasitost, vyhledávání stanic a funkci MUTE; samostatná tlačítka slouží ke správě předvoleb. Jako audio výstup a současně anténa pro příjem FM signálu slouží sluchátka připojená prostřednictvím **3,5mm jack konektoru**.
 
 
 ## Schémata
 
 ### Blokové  schéma
 
-Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače a použitá rozhraní I²C, SPI, GPIO a ADC.
+Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače a použitá rozhraní I2C, SPI, GPIO a ADC.
 
 ![Blokové schéma FM přijímače](images/blockdiagram.png)
 
@@ -77,15 +78,15 @@ Blokové schéma znázorňuje propojení jednotlivých komponent FM přijímače
 
 | Komponenta | Popis / Specifikace | Rozhraní / Protokol | Množství | Poznámky | Odkazy |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Raspberry Pi Pico** | RP2040 mikrokontrolér | RP2040 dvoujádrový ARM Cortex-M0+ | 1 | 3.3V logická úroveň | _[`Datasheet`](https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-3-pico-w-datasheet.pdf)_ | 
-| **FM modul** | Si4703 FM Tuner | I2C + 3,5mm Jack | 1 | součástí je zesilovač/ anténa pro sluchátka|  _[`Datasheet`](https://cdn.sparkfun.com/assets/learn_tutorials/2/7/4/Si4703_datasheet.pdf)_ |
-| **Displej** | Nokia 5110 Display (PCD8544) | SPI (84x48 Graphic LCD) | 1 | podsvícený grafický LCD | _[`Datasheet`](https://cdn.sparkfun.com/assets/b/1/b/e/f/Nokia5110.pdf)_ |
-| **Klávesnice** | ADKeyboard v3 | pasivní analogový obvod (odporový dělič napětí) | 1 | obsahuje pull-up rezistory | _[`Datasheet`](https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20PDFs/DFR0075_Web.pdf)_ |
-| **Tlačítka** | Různé barevné hlavičky | pasivní analogový obvod | 5 | Nahrazuje 2. klávesnici kvůli jejich nedostatku v laboratoři | N/A |
-| **3,5mm sluchátka** | 3,5mm jack | analogové audio | 1 | slouží jako anténa | N/A |
-| **Nepájivé pole** | Breadboard a propojovací vodiče | N/A | 1 | propojení komponent | N/A |
+| **Raspberry Pi Pico W** | Mikrokontrolér RP2040, dvoujádrový ARM Cortex-M0+ | GPIO, ADC, I2C, SPI | 1 | Logická úroveň 3,3 V | _[`Datasheet`](https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-3-pico-w-datasheet.pdf)_ |
+| **FM modul** | Digitální FM tuner Si4703 | I2C, analogový audio výstup / 3,5mm jack | 1 | Sluchátkový kabel se používá jako anténa | _[`Datasheet`](https://cdn.sparkfun.com/assets/learn_tutorials/2/7/4/Si4703_datasheet.pdf)_ |
+| **Displej** | Nokia 5110 s řadičem PCD8544, 84 × 48 pixelů | SPI a samostatné řídicí GPIO | 1 | Grafický LCD s podsvícením | _[`Datasheet`](https://cdn.sparkfun.com/assets/b/1/b/e/f/Nokia5110.pdf)_ |
+| **Klávesnice** | ADKeyboard v3, pět tlačítek s odporovým děličem | Analogový vstup ADC0 (GP26) | 1 | Rozlišení tlačítek podle naměřené hodnoty ADC | _[`Datasheet`](https://media.digikey.com/pdf/Data%20Sheets/DFRobot%20PDFs/DFR0075_Web.pdf)_ |
+| **Samostatná tlačítka** | Barevná tlačítka na nepájivém poli | Digitální vstupy GPIO | 5 | Vstupy jsou v programu nastaveny s interním pull-up rezistorem; stisk odpovídá logické 0 | N/A |
+| **3,5mm sluchátka** | Sluchátka s 3,5mm jack konektorem | Analogový audio výstup | 1 | Sluchátkový kabel slouží také jako FM anténa | N/A |
+| **Nepájivé pole** | Breadboard a propojovací vodiče | N/A | 1 | Propojení komponent a samostatných tlačítek | N/A |
 
-### Dříve zamýšlené komponenty
+### Původně zamýšlená komponenta
 
 | Komponenta | Popis / Specifikace | Rozhraní / Protokol | Množství | Poznámky | Odkazy |
 | :--- | :--- | :--- | :--- | :--- | :--- |
