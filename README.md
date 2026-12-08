@@ -2,7 +2,7 @@
 
 Členové týmu
 
-1. Ekaterina Krupenko (zodpovědná za simulaci ve Wokwi , testování na fyzické desce)
+1. Ekaterina Krupenko (zodpovědná za simulaci ve Wokwi, testování na fyzické desce)
 2. Rostislav Lacek (zodpovědný za softwarovou architektonickou část, obsluhu FM přijímače a integraci logiky)
 3. Vojtěch Kudela (zodpovědný za hardware, fyzické zapojení obvodu na desce a správu GitHub repozitáře)
 
@@ -109,14 +109,14 @@ Druhou skupinu ovládacích prvků tvoří pět samostatných tlačítek na nep�
 
 #### První klávesnice
 - ***Tlačítka 1 a 2 (Volume UP a Volume DOWN)***: Slouží k přímé úpravě hlasitosti v registru tuneru s okamžitou odezvou na obrazovce.
-- ***Tlačítka 3 a 4 (Station DOWN a Station UP)***: Slouží k přeladění na nejbližší nižší, respetive vyšší, stanici.
+- ***Tlačítka 3 a 4 (Station DOWN a Station UP)***: Slouží k přeladění na nejbližší nižší, respektive vyšší, stanici.
 - ***Tlačítko 5 (MUTE)***: Slouží k vypnutí a opětovnému zapnutí hlasitosti rádia.
 - 
 #### Samostatná tlačítka
 - ***Tlačítka 1 a 2 (List UP a List DOWN)***: Slouží k listování v seznamu uložených stanic. Samotný posun kurzoru ještě nemění frekvenci, dokud uživatel volbu nepotvrdí.
-- ***Tlačítko 3 (CHOOSE)***: Přeladí rádio na právě vybranou stanici v seznamu.
-- ***Tlačítko 4 (SAVE)***: Uloží právě naladěnou stanici do seznamu stanic.
-- ***Tlačítko 5 (BACK)***: Slouží k vystoupení ze seznamu uložených stanic.
+- ***Tlačítko 3 (BACK)***: Slouží k vystoupení ze seznamu uložených stanic.
+- ***Tlačítko 4 (SAVE)***: Uloží stanici do seznamu předvoleb.
+- ***Tlačítko 5 (CHOOSE)***: Přeladí rádio na právě vybranou stanici v seznamu.
 
 Software v dodané podobě neimplementuje časové odrušení zákmitů tlačítek (*debounce*). Hlavní program kontroluje uživatelské vstupy v intervalu 200 ms; při držení tlačítka tak může být stejný příkaz vyvolán opakovaně.
 
@@ -245,8 +245,8 @@ Název stanice se sestavuje ze skupin 0A a 0B, které nesou osm znaků PS, po dv
 Při změně frekvence nebo spuštění SEEK se RDS buffer vymaže. Během procházení předvoleb je pravidelná aktualizace RDS a displeje přes hlavní časovač pozastavena.
 
   
-- **`adkeyboard.py`** – Modul pro obsluhu jedné odporové klávesnice ADKeyboard v3 připojené k ADC0 (GP26). Třída `ADKeyboard` čte surové hodnoty ADC pomocí `read_u16()` a podle prahových hodnot rozlišuje pět tlačítek. Funkce `was_pressed()` v dodané podobě pouze vrací aktuálně rozpoznané tlačítko a neprovádí časové odrušení zákmitů (*debounce*). Pět samostatných tlačítek pro správu předvoleb je obsluhováno přímo v `main.py` přes digitální
-
+- **`adkeyboard.py`** – Modul pro obsluhu jedné odporové klávesnice ADKeyboard v3 připojené k ADC0 (GP26). Třída `ADKeyboard` čte surové hodnoty ADC pomocí `read_u16()` a podle prahových hodnot rozlišuje pět tlačítek. Funkce `was_pressed()` v dodané podobě pouze vrací aktuálně rozpoznané tlačítko a neprovádí časové odrušení zákmitů (*debounce*). Pět samostatných tlačítek pro správu předvoleb je obsluhováno přímo v `main.py` přes digitální vstupy GPIO.
+  
 #### Stavový automat obsluhy klávesnice a tlačítek
 
 ```mermaid
@@ -290,7 +290,7 @@ Při aktivaci MUTE program načte aktuální hlasitost tuneru do proměnné `las
   
 - **`si4703Library.py`** – Knihovna pro obousměrnou komunikaci I2C s FM tunerem Si4703. Zajišťuje inicializaci čipu, přímé ladění frekvence, automatické vyhledávání stanic, nastavení a čtení hlasitosti v rozsahu 0–15 a načítání RDS dat. Samostatná funkce MUTE není v knihovně implementována; hlavní program ji realizuje uložením předchozí hlasitosti a nastavením hlasitosti tuneru na 0.
 
-#### Stavový automat inicializace FM tuner Si4703
+#### Stavový automat inicializace FM tuneru Si4703
 
 ```mermaid
 flowchart TB
@@ -390,7 +390,7 @@ Program běží v periodické hlavní smyčce s prodlevou 50 ms (`time.sleep(0.0
 
 Obsluha finální kombinace klávesnice ADKeyboard v3 a pěti samostatných tlačítek je integrována v `main.py`. Soubor `test_encoder.py` souvisí s původně zamýšleným rotačním enkodérem KY-040 a nepředstavuje test finálního ovládání.
 
-Program na testování tlačítek naleznete _[`zde`](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/test/test_encoder.py)_
+Původní test enkodéru a klávesnice ADKeyboard naleznete _[`zde`](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/test/test_encoder.py)_
 
 ### Displej
 
@@ -400,7 +400,7 @@ Testovaný kód pro displej naleznete _[`zde`](https://wokwi.com/projects/481611
 
 ### FM přijímač
 
-Program na testování FM přijímače naleznete _[`zde`](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/test/test_display.py)_
+Program na testování FM přijímače naleznete _[`zde`](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/test/testFM.py)_
 
 Výstupem je výpis právě naladěné frekvence a nastavené hlasitosti.
 
@@ -409,7 +409,7 @@ Výstupem je výpis právě naladěné frekvence a nastavené hlasitosti.
 <table>
   <tr>
     <td align="center"><b>Si4703 FM přijímač</b></td>
-    <td align="center"><b>ADKeyboar v3</b></td>
+    <td align="center"><b>ADKeyboard v3</b></td>
     <td align="center"><b>Nokia 5110 LCD</b></td>
   </tr>
   <tr>
@@ -452,8 +452,8 @@ Simulace umožňuje ověřit ovládání rádia, vyhledávání stanic, regulaci
 Fyzické rozhraní digitálního FM přijímače využívá několik základních prvků:
 
 - **LCD displej Nokia 5110 (84×48 pixelů):** Slouží k přehlednému zobrazení aktuálního stavu FM modulu, právě naladěné frekvence v MHz, názvu stanice (získaného přes RDS nebo ze seznamu předvoleb), úrovně hlasitosti či indikace režimu MUTE.
-- **Dvě odporové klávesnice ADKeyboard v3 (10 tlačítek celkem):** Slouží k plynulé navigaci, ovládání hlasitosti, vyhledávání stanic a správě uložených předvoleb.
-- **Raspberry Pi Pico W:** Řídicí mikrokontrolér obstarávající logiku, komunikaci s tunerem, obsluhu periferií a neblokující časování.
+- **ADKeyboard v3 a pět samostatných tlačítek (10 tlačítek celkem):** Slouží k ovládání hlasitosti, vyhledávání stanic, funkci MUTE a správě uložených předvoleb.
+- **Raspberry Pi Pico W:** Řídicí mikrokontrolér obstarávající logiku, komunikaci s tunerem, obsluhu periferií a časování.
 - **3,5mm jack se sluchátky:** Slouží jako audio výstup a současně jako vestavěná anténa pro příjem FM signálu.
 
 ### Popis ovládacích prvků
@@ -504,7 +504,7 @@ Pro okamžité ztlumení přehrávaného zvuku slouží tlačítko ***MUTE*** (`
 
 #### *Procházení seznamu předvoleb*
 
-K procházení uložených rozhlasových stanic slouží tlačítka ***List UP*** (`červené tlačítko`) a ***List DOWN*** (`žluté tlačítko`) na druhé klávesnici. Pomocí těchto tlačítek se uživatel pohybuje mezi jednotlivými položkami seznamu uložených stanic. Během procházení nedochází k okamžitému přeladění přijímače, takže právě přehrávaná stanice zůstává beze změny.
+K procházení uložených rozhlasových stanic slouží tlačítka ***List UP*** (`červené tlačítko`) a ***List DOWN*** (`žluté tlačítko`) na nepájivém poli. Pomocí těchto tlačítek se uživatel pohybuje mezi jednotlivými položkami seznamu uložených stanic. Během procházení nedochází k okamžitému přeladění přijímače, takže právě přehrávaná stanice zůstává beze změny.
 
 
 #### *Ukládání rozhlasových stanic*
@@ -557,7 +557,7 @@ _[`Rusky`](https://youtu.be/LVZH6REYgMs)_
 - [x] Zjištění problematiky projektu a domluva na funkcích
 - [x] Založení Github repozitáře
 - [x] Vytvoření seznamu komponent + přiložit odkazy
-- [x] Návrh blokové schématu zapojení (případně jej pak upravit)
+- [x] Návrh blokového schématu zapojení (případně jej pak upravit)
 - [x] Plán časování
 
 ### 2. Týden 
@@ -566,8 +566,8 @@ _[`Rusky`](https://youtu.be/LVZH6REYgMs)_
 - [x] Vytvoření a otestování kódu pro tlačítka (zjistit, jak fungují + datasheet)
 - [x] Vytvoření a otestování kódu pro FM přijímač (rozchodit knihovnu a otestovat v laboratoři)
 - [x] Uložení funkčních komponentů na Github
-- [x] Aktualizování schématu zapojení (blokové i ve Wowki)
-- [x] Nahrát knihovnu pro FM příjem3
+- [x] Aktualizování schématu zapojení (blokové i ve Wokwi)
+- [x] Nahrát knihovnu pro FM příjem
 - [x] Nahrát kód pro tlačítka a enkodér
 - [x] Nahrát kód pro displej
 
@@ -585,13 +585,13 @@ _[`Rusky`](https://youtu.be/LVZH6REYgMs)_
 ### 5. Týden
 - [ ] Kompletní finalizace projektu
 - [ ] Dokončení plakátu
-- [ ] Dokončení Githubu
+- [ ] Dokončení GitHubu
 - [ ] Natočení demonstračního videa a vložení na Github
 
 ## Reference
 1. [MicroPython course labs DE2](https://gitlab.fekt.vut.cz/fryza/micropython-course-labs)
-2. [Rasberry Pi Pico Pinout](https://pico.pinout.xyz/)
-3. [Arduino rotary encoder uder manual](https://cdn.shopify.com/s/files/1/0672/9409/files/ky-040-rotary-encoder-datasheet-and-tutorial.pdf)
+2. [Raspberry Pi Pico Pinout](https://pico.pinout.xyz/)
+3. [Arduino rotary encoder user manual](https://cdn.shopify.com/s/files/1/0672/9409/files/ky-040-rotary-encoder-datasheet-and-tutorial.pdf)
 4. [si4703 Raspberry Pi GPIO Python Library](https://github.com/ryedwards/si4703RaspberryPi)
 
 ### Jiné zdroje k projektu (později budou odstraněny)
