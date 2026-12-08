@@ -190,15 +190,15 @@ Zdrojový kód je rozdělen do několika samostatných souborů v kořenovém ad
 Namísto původně zamýšleného rotačního enkodéru využívá systém dvě odporové klávesnice ADKeyboard v3 napojené na ADC vstupy Raspberry Pi Pico W:
 
 - **Klávesnice 1** => Obsluhuje primární funkce pro každodenní poslech:
-  - Tlačítka **Volume UP** / **Volume DOWN** pro úpravu hlasitosti.
-  - Tlačítka **Station UP** / **Station DOWN** pro vyhledávání a ladění stanic (`si4703SeekUp` / `si4703SeekDown`).
-  - Tlačítko **MUTE** pro okamžité ztlumení či obnovení zvuku.
-  - 
-- **Samostatná tlačítka** => Služby pro správu předvoleb a navigaci v seznamu:
-  - Tlačítka **List UP** / **List DOWN** pro procházení uložených stanic.
-  - Tlačítko **Save** pro uložení aktuálně naladěné stanice do paměti.
-  - Tlačítko **Choose** pro potvrzení a přeladění na vybranou předvolbu.
-  - Tlačítko **Back** pro opuštění menu předvoleb.
+  - ***Volume UP*** (`žluté tlačítko`) / ***Volume DOWN*** (`červené tlačítko`) pro úpravu hlasitosti.
+  - ***Station UP*** (`zelené tlačítko`) / ***Station DOWN*** (`modré tlačítko`) pro vyhledávání a ladění stanic (`si4703SeekUp` / `si4703SeekDown`).
+  - ***MUTE*** (`černé tlačítko`) pro okamžité ztlumení či obnovení zvuku.
+   
+- **Samostatná tlačítka*** => Služby pro správu předvoleb a navigaci v seznamu:
+- ***List UP*** (`červené tlačítko`) / ***List DOWN*** (`žluté tlačítko`) pro procházení uložených stanic.
+  - ***SAVE*** (`modré tlačítko`) pro uložení aktuálně naladěné stanice do paměti.
+  - ***CHOOSE*** (`bílé tlačítko`) pro potvrzení a přeladění na vybranou předvolbu.
+  - ***BACK*** (`zelené tlačítko`) pro opuštění režimu procházení seznamu předvoleb.
 
 ## Hlavní smyčka a časování
 
