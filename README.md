@@ -296,7 +296,7 @@ Po spuštění zařízení začne rádio pracovat a na displeji se zobrazí výc
 
 #### Primární ovládání
 
-![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/Popis%20ADKeyboard.png)
+![]()
 
 - **Tlačítka Volume UP / Volume DOWN:** Slouží k postupné regulaci hlasitosti v rozsahu 0–15 s okamžitou vizuální odezvou na displeji (sloupcový graf / číselný údaj). Stiskem tlačítek hlasitosti se zároveň automaticky ruší režim `MUTE`.
 - **Tlačítka Station UP / Station DOWN:** Slouží k automatickému vyhledávání a ladění stanic (`Seek Up` / `Seek Down`) v celém FM pásmu.
