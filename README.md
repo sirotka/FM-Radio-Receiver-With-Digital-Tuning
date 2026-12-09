@@ -73,6 +73,8 @@ FM-Radio-Receiver-With-Digital-Tuning/
 │   │   ├── test_buttons.mp4
 │   │   └── test_display.mp4
 │   ├── Compact FM Radio Product Design Render.png
+│   ├── FM_Radio_Poster_A2-1.jpg
+│   ├── FM_Radio_Poster_A2.pdf
 │   ├── FMradio.drawio.png
 │   ├── Popis tlačítek.png
 │   ├── Popis_ADKeyboard.png
