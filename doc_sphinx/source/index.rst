@@ -1,24 +1,46 @@
+
 FM Radio Receiver With Digital Tuning
 =====================================
 
 Welcome to the documentation of the FM Radio Receiver project.
 
-This project implements an FM radio receiver using the Raspberry Pi Pico W
-microcontroller and the Si4703 FM tuner.
+The project focuses on the design and implementation of a digital FM radio
+receiver based on the Raspberry Pi Pico W microcontroller and the Si4703
+FM tuner. The device supports digital frequency tuning, automatic station
+search, volume control, mute functionality, and station presets.
 
-The receiver provides digital station tuning, volume control, preset stations,
-and station information displayed on a Nokia 5110 LCD.
+The receiver uses a Nokia 5110 LCD to display the current frequency,
+station name obtained through RDS, and audio volume. User input is handled
+by one ADKeyboard v3 analog keypad and five additional GPIO buttons.
+
+The entire application is written in MicroPython.
 
 Project Overview
 ----------------
 
-The project consists of three main hardware-related libraries:
+The main components of the project are:
 
-* **ADKeyboard** – handles input from the analog keypad.
-* **Nokia5110** – controls the Nokia 5110 LCD display.
-* **Si4703Library** – communicates with the Si4703 FM radio tuner.
+* **Raspberry Pi Pico W** – the main control unit based on the RP2040
+  microcontroller.
+* **Si4703 FM tuner** – receives FM radio broadcasts in the
+  87.5–108.0 MHz frequency range.
+* **Nokia 5110 LCD** – displays the radio status, frequency, station name,
+  and volume level.
+* **ADKeyboard v3** – provides analog user input for volume control,
+  station searching, and mute functionality.
+* **Five GPIO buttons** – provide navigation and management of station
+  presets.
+
+Software Architecture
+---------------------
 
 The main application is located in ``Integrace/main.py``.
+Hardware-related functions are separated into individual libraries
+located in ``Integrace/Libraries``:
+
+* ``adkeyboard.py`` – handles input from the ADKeyboard v3 keypad.
+* ``nokia5110.py`` – controls the Nokia 5110 LCD and draws the radio screen.
+* ``Si4703Library.py`` – communicates with the Si4703 FM tuner.
 
 Documentation Contents
 ----------------------
@@ -32,3 +54,11 @@ Documentation Contents
    controls
    testing
    api/modules
+
+Project Repository
+------------------
+
+The complete source code, hardware diagrams, and additional project
+materials are available in the
+`FM Radio Receiver With Digital Tuning repository
+<https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning>`_.
