@@ -41,12 +41,6 @@ ADKeyboard v3 and the additional GPIO buttons.
 
    Circuit diagram of the FM radio receiver.
 
-.. figure:: ../../images/blockdiagram.png
-   :align: center
-   :width: 85%
-
-   Block diagram of the FM radio receiver.
-
 Nokia 5110 LCD Display
 ~~~~~~~~~~~~~~~~~~~~~~
 
