@@ -1,12 +1,14 @@
+
 Testing and Verification
 ========================
 
 This chapter describes the testing and verification activities performed
 during the development of the FM radio receiver.
 
-The individual hardware components were tested separately to verify
-their functionality before and during the integration into the final
-application.
+The hardware components were tested individually to verify their
+functionality before and during integration into the final application.
+The tests were performed using standalone MicroPython programs and
+manual hardware demonstrations.
 
 Component Testing
 -----------------
@@ -34,13 +36,13 @@ The initial frequency is set to 98.7 MHz and the initial volume
 to level 8.
 
 Nokia 5110 LCD Display
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 
 The Nokia 5110 LCD was tested using the standalone program
 ``test/test_display.py``.
 
 The test verifies SPI communication and the correct operation
-of the display.
+of the 84 × 48 pixel display.
 
 Several graphical test patterns are displayed, including:
 
@@ -61,19 +63,19 @@ to indicate whether the tuner is detected.
 ADKeyboard v3 and GPIO Buttons
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ADKeyboard v3 and the additional GPIO buttons were tested
+The ADKeyboard v3 and the five additional GPIO buttons were tested
 to verify correct input detection and control functionality.
 
-The ADKeyboard v3 uses analog voltage measurements to identify
-the five available buttons.
+The ADKeyboard v3 is connected to ADC0 (GP26) and uses analog
+voltage measurements to identify the five available buttons.
 
-The additional GPIO buttons are used to navigate and manage
+The additional GPIO buttons use active-low input signals with
+internal pull-up resistors. They are used to navigate and manage
 the list of preset radio stations.
 
 The tests focused on verifying that individual button presses
 are detected correctly and that the corresponding radio
 functions are triggered.
-
 
 Testing Demonstrations
 ----------------------
@@ -108,8 +110,6 @@ hardware components.
         Your browser does not support HTML video.
      </video>
 
-
-
 Additional Instructions
 -----------------------
 
@@ -131,10 +131,8 @@ Russian version
    :alt: Russian FM Radio Receiver tutorial
    :width: 480px
 
-
-
 Testing Scope and Limitations
----------------------------------
+-----------------------------
 
 The tests were performed using standalone programs and individual
 hardware demonstrations during development.
@@ -143,9 +141,9 @@ They were intended to verify the functionality of the individual
 components and support the development of the final integrated
 application.
 
-The test programs are not an automated software testing suite.
-Most tests require the corresponding hardware components and
-a MicroPython-compatible environment.
+The test programs do not constitute an automated software testing
+suite. Most tests require the corresponding hardware components
+and a MicroPython-compatible environment.
 
 The file ``test_encoder.py`` belongs to an earlier version
 of the project that used a rotary encoder.
