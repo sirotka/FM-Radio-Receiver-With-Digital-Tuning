@@ -588,12 +588,12 @@ _[`Rusky`](https://youtu.be/LVZH6REYgMs)_
 
 # Požadavky
 
-- [ ] Návrh blokového schématu a případné jeho přepracování do finální verze
-- [ ] Otestování samostatných bloků projektu (FM přijímač, LCD displej, enkodér a tlačítka)
-- [ ] Sestavení na desku se všemi částmi a její finální otestování
-- [ ] Finální zpracování Githubu + README
-- [ ] Plakát
-- [ ] Demonstrační video
+- [x] Návrh blokového schématu a případné jeho přepracování do finální verze
+- [x] Otestování samostatných bloků projektu (FM přijímač, LCD displej, enkodér a tlačítka)
+- [x] Sestavení na desku se všemi částmi a její finální otestování
+- [x] Finální zpracování Githubu + README
+- [x] Plakát
+- [x] Demonstrační video
 
 
 # Plán práce
@@ -619,19 +619,19 @@ _[`Rusky`](https://youtu.be/LVZH6REYgMs)_
 ###  3. Týden
 - [x] Vytvoření záznamu testovaných částí (foto či video) -> za minulý týden
 - [x] Sestavení prototypu s klíčovými funkcemi
-- [ ] Záznamy a řešené problémy integrace
+- [x] Záznamy a řešené problémy integrace
 - [x] Doplnění ovládání RDS do knihovny FM přijímače a jeho otestování
 
 ### 4. Týden
-- [ ] Výsledky testů
-- [ ] Ověření stability prototypu
-- [ ] Návrh plakátu a osnova ukázky
+- [x] Výsledky testů
+- [x] Ověření stability prototypu
+- [x] Návrh plakátu a osnova ukázky
 
 ### 5. Týden
-- [ ] Kompletní finalizace projektu
-- [ ] Dokončení plakátu
-- [ ] Dokončení GitHubu
-- [ ] Natočení demonstračního videa a vložení na Github
+- [x] Kompletní finalizace projektu
+- [x] Dokončení plakátu
+- [x] Dokončení GitHubu
+- [x] Natočení demonstračního videa a vložení na Github
 
 ## Reference
 1. [MicroPython course labs DE2](https://gitlab.fekt.vut.cz/fryza/micropython-course-labs)
