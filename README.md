@@ -6,7 +6,7 @@
 2. Rostislav Lacek (zodpovědný za softwarovou architektonickou část, obsluhu FM přijímače a integraci logiky)
 3. Vojtěch Kudela (zodpovědný za hardware, fyzické zapojení obvodu na desce a správu GitHub repozitáře)
 
-
+[![Sphinx Documentation](https://img.shields.io/badge/Documentation-Sphinx-blue?logo=sphinx&logoColor=white)](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/)
 
 # Teoretický popis
 
