@@ -35,7 +35,7 @@ the Raspberry Pi Pico W and the peripheral components.
 It includes the Si4703 FM tuner, Nokia 5110 LCD display,
 ADKeyboard v3 and the additional GPIO buttons.
 
-.. figure:: ../../images/Schéma zapojení komponent.png
+.. figure:: ../../images/circuit_diagram_components.png
    :align: center
    :width: 90%
 
