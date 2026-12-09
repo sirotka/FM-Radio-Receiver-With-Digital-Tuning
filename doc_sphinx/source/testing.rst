@@ -74,31 +74,39 @@ The tests focused on verifying that individual button presses
 are detected correctly and that the corresponding radio
 functions are triggered.
 
+
 Testing Demonstrations
 ----------------------
 
 The following videos demonstrate the testing of individual
 hardware components.
 
-* Si4703 FM tuner:
+* **Si4703 FM tuner**
 
-  Si4703 FM tuner
-~~~~~~~~~~~~~~
+  .. raw:: html
 
-.. raw:: html
+     <video controls preload="metadata" playsinline width="720" style="max-width: 100%;">
+        <source src="https://github.com/user-attachments/assets/ea2ce9a2-b096-408e-8b87-1e438e2023f0" type="video/mp4">
+        Your browser does not support HTML video.
+     </video>
 
-   <video controls preload="metadata" width="720" style="max-width: 100%;">
-      <source src="https://github.com/user-attachments/assets/ea2ce9a2-b096-408e-8b87-1e438e2023f0" type="video/mp4">
-      Your browser does not support HTML video.
-   </video>
+* **ADKeyboard v3**
 
-* ADKeyboard v3:
+  .. raw:: html
 
-  https://github.com/user-attachments/assets/13a9ae38-508d-49f2-92bb-47ce1fcfc039
+     <video controls preload="metadata" playsinline width="720" style="max-width: 100%;">
+        <source src="https://github.com/user-attachments/assets/13a9ae38-508d-49f2-92bb-47ce1fcfc039" type="video/mp4">
+        Your browser does not support HTML video.
+     </video>
 
-* Nokia 5110 LCD:
+* **Nokia 5110 LCD**
 
-  https://github.com/user-attachments/assets/d6dd7cca-1e51-40fd-a815-44030a28aa4a
+  .. raw:: html
+
+     <video controls preload="metadata" playsinline width="720" style="max-width: 100%;">
+        <source src="https://github.com/user-attachments/assets/d6dd7cca-1e51-40fd-a815-44030a28aa4a" type="video/mp4">
+        Your browser does not support HTML video.
+     </video>
 
 Additional Instructions
 -----------------------
