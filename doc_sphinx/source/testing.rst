@@ -108,18 +108,34 @@ hardware components.
         Your browser does not support HTML video.
      </video>
 
+
 Additional Instructions
 -----------------------
 
 Instructional videos are also available:
 
-* Czech version:
+Czech version
+~~~~~~~~~~~~~
 
-  https://youtu.be/ILbMItslnFw
+.. raw:: html
 
-* Russian version:
+   <a href="https://youtu.be/ILbMItslnFw" target="_blank">
+      <img src="https://img.youtube.com/vi/ILbMItslnFw/hqdefault.jpg"
+           alt="Czech FM Radio Receiver tutorial"
+           style="width: 480px; max-width: 100%; height: auto;">
+   </a>
 
-  https://youtu.be/LVZH6REYgMs
+Russian version
+~~~~~~~~~~~~~~
+
+.. raw:: html
+
+   <a href="https://youtu.be/LVZH6REYgMs" target="_blank">
+      <img src="https://img.youtube.com/vi/LVZH6REYgMs/hqdefault.jpg"
+           alt="Russian FM Radio Receiver tutorial"
+           style="width: 480px; max-width: 100%; height: auto;">
+   </a>
+
 
 Testing Scope and Limitations
 ---------------------------------
