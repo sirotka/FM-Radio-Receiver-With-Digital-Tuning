@@ -1,4 +1,8 @@
 [![Sphinx Documentation](https://img.shields.io/badge/Documentation-Sphinx-blue?logo=sphinx&logoColor=white)](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/)
+![Documentation](https://img.shields.io/badge/Documentation-Sphinx-blue?logo=sphinx&logoColor=white)](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/)
+![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%20Pico%20W-green)
+![Firmware](https://img.shields.io/badge/Firmware-MicroPython-blue)
+![Language](https://img.shields.io/badge/Language-Python-yellow?logo=python&logoColor=white))
 
 # FM radio receiver with digital tuning
 
@@ -580,11 +584,14 @@ Rozdělení ovládání mezi odporovou klávesnici a pět samostatných tlačít
   </a>
 </div>
 
-[![Sphinx Documentation](https://img.shields.io/badge/Documentation-Sphinx-blue?logo=sphinx&logoColor=white)](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/)
 
 # Poster
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/FM_Radio_Poster_A2-1.jpg)
+
+## Odkaz na dokumentaci
+
+[![Sphinx Documentation](https://img.shields.io/badge/Documentation-Sphinx-blue?logo=sphinx&logoColor=white)](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/)
 
 # Požadavky
 
@@ -638,6 +645,7 @@ Rozdělení ovládání mezi odporovou klávesnici a pět samostatných tlačít
 2. [Raspberry Pi Pico Pinout](https://pico.pinout.xyz/)
 3. [Arduino rotary encoder user manual](https://cdn.shopify.com/s/files/1/0672/9409/files/ky-040-rotary-encoder-datasheet-and-tutorial.pdf)
 4. [si4703 Raspberry Pi GPIO Python Library](https://github.com/ryedwards/si4703RaspberryPi)
+
 
 ### Jiné zdroje k projektu (později budou odstraněny)
 1. [Gravity: Expansion Board for Raspberry Pi Pico / Pico 2](https://www.dfrobot.com/product-2393.html)
