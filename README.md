@@ -644,6 +644,7 @@ Rozdělení ovládání mezi odporovou klávesnici a pět samostatných tlačít
 2. [Raspberry Pi Pico Pinout](https://pico.pinout.xyz/)
 3. [Arduino rotary encoder user manual](https://cdn.shopify.com/s/files/1/0672/9409/files/ky-040-rotary-encoder-datasheet-and-tutorial.pdf)
 4. [si4703 Raspberry Pi GPIO Python Library](https://github.com/ryedwards/si4703RaspberryPi)
+5. [Wokwi – online simulátor elektronických obvodů a mikrokontrolérů](https://wokwi.com/)
 
 
 ### Jiné zdroje k projektu
