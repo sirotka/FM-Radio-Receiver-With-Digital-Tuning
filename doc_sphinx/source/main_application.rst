@@ -4,7 +4,9 @@ Main Application
 The main application is located in ``Integrace/main.py``. It connects
 the hardware components and implements the main radio functionality.
 
-The application runs on a Raspberry Pi Pico W using MicroPython.
+The application runs on a DFRobot Pico Gravity Board equipped with
+a Raspberry Pi Pico W microcontroller based on the RP2040 chip.
+The software is written in MicroPython.
 
 Software Architecture
 ---------------------
@@ -17,6 +19,7 @@ The application is divided into several modules:
 * ``nokia5110.py`` – controls the Nokia 5110 LCD display.
 * ``Si4703Library.py`` – handles communication with the Si4703 FM tuner.
 
+The supporting libraries are located in ``Integrace/Libraries``.
 The main application imports these libraries and coordinates their
 operation.
 
@@ -27,12 +30,17 @@ At startup, the application initializes the following components:
 
 * **SPI interface** – communication with the Nokia 5110 display.
 * **Nokia 5110 LCD** – displays the current radio information.
-* **Analog keypad** – reads user input through an ADC input.
+* **Analog keypad** – reads user input through ADC0 (GP26).
 * **Si4703 FM tuner** – receives and controls FM radio stations.
-* **GPIO buttons** – provide additional user controls.
+* **GPIO buttons** – provide five additional user controls.
 
 The Nokia 5110 display uses SPI0 with a baud rate of 1 MHz.
-The Si4703 tuner communicates through the I2C0 interface.
+The Si4703 tuner communicates through the I2C0 interface
+at a frequency of 100 kHz.
+
+The ADKeyboard v3 is connected to ADC0 (GP26).
+The five additional buttons use GPIO pins GP3, GP12, GP15,
+GP14 and GP13.
 
 Radio Initialization
 --------------------
@@ -66,11 +74,11 @@ and five additional GPIO buttons.
 
 The analog keypad provides the following functions:
 
-* Volume UP
-* Volume DOWN
-* Station UP
-* Station DOWN
-* MUTE
+* **Yellow** – Volume UP.
+* **Red** – Volume DOWN.
+* **Green** – Station UP.
+* **Blue** – Station DOWN.
+* **Black** – MUTE.
 
 The additional GPIO buttons are used to navigate and manage
 the preset station list.
@@ -98,6 +106,7 @@ The Si4703 tuner searches for the next available FM station.
 
 The seeking operation is synchronous and can temporarily
 block the main program while the tuner searches.
+The search operation can take up to approximately five seconds.
 
 Preset Management
 -----------------
@@ -113,11 +122,11 @@ The list is sorted in ascending order according to frequency.
 
 The additional GPIO buttons provide the following functions:
 
-* **List UP** – moves to the previous preset.
-* **List DOWN** – moves to the next preset.
-* **BACK** – exits preset browsing.
-* **SAVE** – saves the current station.
-* **CHOOSE** – tunes the radio to the selected preset.
+* **Red (GP3)** – List UP, moves to the previous preset.
+* **Yellow (GP12)** – List DOWN, moves to the next preset.
+* **Green (GP15)** – BACK, exits preset browsing.
+* **Blue (GP14)** – SAVE, saves the current station.
+* **White (GP13)** – CHOOSE, tunes the radio to the selected preset.
 
 When browsing the preset list, the selected station is displayed
 without immediately changing the currently received frequency.
@@ -131,7 +140,8 @@ If no station name is available, the frequency is used instead.
 If a station with the same frequency already exists, its name
 is updated rather than adding a duplicate entry.
 
-Presets are stored in RAM and are lost when the device is restarted.
+Presets are stored in RAM and are lost when the device is restarted
+or powered off.
 
 RDS Processing
 --------------
@@ -191,7 +201,8 @@ Timing
 The application uses several timing intervals:
 
 * **50 ms** – delay between main loop iterations.
-* **150 ms** – interval for RDS polling and display updates.
+* **150 ms** – interval for RDS polling and display updates
+  during normal radio operation.
 * **200 ms** – interval for checking user input.
 
 These intervals help separate input processing from radio
