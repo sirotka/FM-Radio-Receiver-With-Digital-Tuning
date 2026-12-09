@@ -82,7 +82,15 @@ hardware components.
 
 * Si4703 FM tuner:
 
-  https://github.com/user-attachments/assets/ea2ce9a2-b096-408e-8b87-1e438e2023f0
+  Si4703 FM tuner
+~~~~~~~~~~~~~~
+
+.. raw:: html
+
+   <video controls preload="metadata" width="720" style="max-width: 100%;">
+      <source src="https://github.com/user-attachments/assets/ea2ce9a2-b096-408e-8b87-1e438e2023f0" type="video/mp4">
+      Your browser does not support HTML video.
+   </video>
 
 * ADKeyboard v3:
 
