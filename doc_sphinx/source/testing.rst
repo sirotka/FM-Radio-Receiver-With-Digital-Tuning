@@ -122,7 +122,6 @@ Czech version
    :target: https://youtu.be/ILbMItslnFw
    :alt: Czech FM Radio Receiver tutorial
    :width: 480px
-   :align: left
 
 Russian version
 ~~~~~~~~~~~~~~
@@ -131,7 +130,6 @@ Russian version
    :target: https://youtu.be/LVZH6REYgMs
    :alt: Russian FM Radio Receiver tutorial
    :width: 480px
-   :align: left
 
 
 
