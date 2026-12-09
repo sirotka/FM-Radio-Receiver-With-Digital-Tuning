@@ -580,8 +580,7 @@ Rozdělení ovládání mezi odporovou klávesnici a pět samostatných tlačít
   </a>
 </div>
 
-_[`Česky`](https://youtu.be/ILbMItslnFw)_
-_[`Rusky`](https://youtu.be/LVZH6REYgMs)_
+[![Sphinx Documentation](https://img.shields.io/badge/Documentation-Sphinx-blue?logo=sphinx&logoColor=white)](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/)
 
 # Poster
 
