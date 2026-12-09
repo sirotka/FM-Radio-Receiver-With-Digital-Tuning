@@ -1,7 +1,7 @@
 [![Documentation](https://img.shields.io/badge/Documentation-Sphinx-blue?logo=sphinx&logoColor=white)](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/)
 ![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%20Pico%20W-green)
 ![Firmware](https://img.shields.io/badge/Firmware-MicroPython-blue)
-![Language](https://img.shields.io/badge/Language-Python-yellow?logo=python&logoColor=white))
+![Language](https://img.shields.io/badge/Language-Python-yellow?logo=python&logoColor=white)
 
 # FM radio receiver with digital tuning
 
