@@ -8,11 +8,11 @@ analog keypad and five additional GPIO buttons.
 Primary Controls
 ----------------
 
-.. figure:: ../../images/button_controls.png
+.. figure:: ../../images/Popis_ADKeyboard.png
    :align: center
    :width: 85%
 
-   Overview of the radio control buttons.
+   ADKeyboard v3 with color-coded control buttons.
 
 The ADKeyboard v3 is connected to ADC0 (GP26) and provides
 five buttons for controlling the main radio functions.
@@ -66,6 +66,12 @@ MUTE is pressed again.
 
 Preset Management
 -----------------
+
+.. figure:: ../../images/button_controls.png
+   :align: center
+   :width: 85%
+
+   Overview of the five GPIO buttons used for preset management.
 
 Five additional GPIO buttons are used to navigate and manage
 the list of saved radio stations.
