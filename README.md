@@ -98,9 +98,6 @@ FM-Radio-Receiver-With-Digital-Tuning/
 └── README.md
 ```
 
-```
-
-
 # Hardwarový popis
 
 Zařízení bylo oživeno a testováno na rozšiřující desce **DFRobot Pico Gravity Board** osazené mikrokontrolérem **Raspberry Pi Pico W**. Tato deska poskytuje analogové vstupy a pinové lišty využité pro připojení periferií. Hlavními periferiemi jsou digitální FM tuner **Si4703**, který komunikuje s mikrokontrolérem přes sběrnici I2C, a grafický LCD displej **Nokia 5110 (84 × 48 pixelů)** připojený přes rozhraní SPI. Pro ovládání zařízení slouží jedna odporová klávesnice **ADKeyboard v3** připojená k analogovému vstupu `ADC0` (GP26) a pět samostatných tlačítek připojených k digitálním vstupům GPIO 3, 12, 15, 14 a 13. První skupina tlačítek ovládá hlasitost, vyhledávání stanic a funkci MUTE; samostatná tlačítka slouží ke správě předvoleb. Jako audio výstup a současně anténa pro příjem FM signálu slouží sluchátka připojená prostřednictvím **3,5mm jack konektoru**.
