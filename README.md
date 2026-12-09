@@ -342,7 +342,7 @@ Při přímém výběru uložené stanice se využívá funkce `si4703SetChannel
 
 ## Architektura ovládání a klávesnice
 
-Namísto původně zamýšleného rotačního enkodéru využívá finální zařízení jednu odporovou klávesnici **ADKeyboard v3** připojenou na `ADC0` (GP26) a pět samostatných tlačítek připojených na digitální vstupy GPIO mikrokontroléru Raspberry Pi Pico W:
+Namísto původně zamýšleného rotačního enkodéru využívá finální zařízení jednu  klávesnici **ADKeyboard v3** připojenou na `ADC0` (GP26) a pět samostatných tlačítek připojených na digitální vstupy GPIO mikrokontroléru Raspberry Pi Pico W:
 
 - **ADKeyboard v3** => Obsluhuje primární funkce pro každodenní poslech:
   - ***Volume UP*** (`žluté tlačítko`) / ***Volume DOWN*** (`červené tlačítko`) pro úpravu hlasitosti.
