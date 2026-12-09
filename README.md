@@ -29,7 +29,34 @@ Cílem finálního zařízení je vytvořit plně funkční, stabilní a přenos
 ### Hierarchická struktura repozitáře
 
 ```text
-pico-fm-radio/
+### Hierarchická struktura repozitáře
+
+```text
+FM-Radio-Receiver-With-Digital-Tuning/
+├── .github/
+│   └── workflows/
+│       └── documentation.yml
+├── 3D_model/
+│   ├── FM_Radio.blend
+│   ├── FM_Radio.glb
+│   └── FM_Radio.png
+├── Integrace/
+│   ├── Libraries/
+│   │   ├── Si4703Library.py
+│   │   ├── adkeyboard.py
+│   │   └── nokia5110.py
+│   └── main.py
+├── doc_sphinx/
+│   ├── source/
+│   │   ├── api/
+│   │   ├── _static/
+│   │   ├── conf.py
+│   │   ├── index.rst
+│   │   ├── main_application.rst
+│   │   ├── hardware.rst
+│   │   ├── controls.rst
+│   │   └── testing.rst
+│   └── build/
 ├── docs/
 │   ├── AN243.pdf
 │   ├── DFR0075_Web.pdf
@@ -40,19 +67,37 @@ pico-fm-radio/
 │   ├── Si4703_Eval_v13.pdf
 │   └── Si4703_datasheet.pdf
 ├── images/
+│   ├── videos/
+│   │   ├── test_FM_tuner.mp4
+│   │   ├── test_buttons.mp4
+│   │   └── test_display.mp4
+│   ├── Compact FM Radio Product Design Render.png
 │   ├── FMradio.drawio.png
+│   ├── Popis tlačítek.png
+│   ├── Popis_ADKeyboard.png
+│   ├── Popis_desky.png
+│   ├── Schéma zapojení komponent.png
 │   ├── Schéma zapojení.png
-│   ├── Schéma_zapojení.png
+│   ├── Technical FM Radio Receiver Interface.png
 │   ├── blockdiagram.drawio.png
-│   └── blockdiagram.png
+│   ├── blockdiagram.png
+│   ├── button_controls.png
+│   └── circuit_diagram_components.png
+├── lab/
+│   └── BPC-DE2 TEAM PROJECT FM RADIO/
+│       └── [další projektové soubory]
 ├── test/
+│   ├── preposlani/
 │   ├── si4703Library.py
-│   ├── test.py
+│   ├── testFM.py
 │   ├── test_display.py
 │   └── test_encoder.py
 ├── .gitignore
+├── .readthedocs.yaml
 ├── LICENSE
 └── README.md
+```
+
 ```
 
 
