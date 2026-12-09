@@ -48,6 +48,7 @@ FM-Radio-Receiver-With-Digital-Tuning/
 │   │   └── nokia5110.py
 │   └── main.py
 ├── doc_sphinx/
+│   ├── requirements.txt
 │   ├── source/
 │   │   ├── api/
 │   │   ├── _static/
@@ -429,6 +430,91 @@ Program běží v periodické hlavní smyčce s prodlevou 50 ms (`time.sleep(0.0
 | **Kontrola dokončení SEEK/TUNE** | Čtení registru `STATUSRSSI` | 20 ms | Opakuje se do nastavení `STC` |
 | **Maximální čekání SEEK/TUNE** | Časový limit | 5 s | Po limitu se operace ukončí |
 | **I2C komunikace se Si4703** | Sběrnice I2C | 100 kHz | Nastavení v `si4703Init()` |
+
+
+# Instalace a spuštění projektu
+
+## Příprava Raspberry Pi Pico W
+
+Pro provoz FM přijímače je potřeba vývojová deska **Raspberry Pi Pico W** s nainstalovaným firmwarem **MicroPython**.
+
+1. Stáhněte firmware MicroPython určený pro Raspberry Pi Pico W z _[`oficiálních stránek MicroPythonu`](https://micropython.org/download/RPI_PICO_W/)_.
+2. Připojte desku k počítači pomocí USB kabelu při současném držení tlačítka **BOOTSEL**.
+3. Po zobrazení jednotky `RPI-RP2` zkopírujte stažený soubor s firmwarem `.uf2` na tuto jednotku.
+4. Deska se automaticky restartuje a bude připravena pro práci s MicroPythonem.
+
+## Nahrání programu do Raspberry Pi Pico W
+
+Zdrojové soubory potřebné pro spuštění aplikace se nacházejí v adresáři `Integrace/`.
+
+Pro nahrání programu lze použít například vývojové prostředí _[`Thonny`](https://thonny.org/)_, které podporuje práci s MicroPythonem a souborovým systémem desky.
+
+1. Připojte Raspberry Pi Pico W k počítači.
+2. V prostředí Thonny nastavte interpret **MicroPython (Raspberry Pi Pico)** a vyberte odpovídající sériový port.
+3. Nahrajte hlavní soubor `Integrace/main.py` do kořenového adresáře souborového systému desky.
+4. Nahrajte všechny tři knihovny z adresáře `Integrace/Libraries/` rovněž do kořenového adresáře desky:
+   - `adkeyboard.py`
+   - `nokia5110.py`
+   - `Si4703Library.py`
+
+**Důležité:** Hlavní program a všechny tři knihovny musí být umístěny ve stejném adresáři na desce. Hlavní program totiž importuje knihovny přímo podle jejich názvů.
+
+Po nahrání uložte hlavní program na desku pod názvem `main.py`. Při následném restartu Raspberry Pi Pico W se aplikace automaticky spustí.
+
+## Generování technické dokumentace Sphinx
+
+Projekt obsahuje zdrojové soubory technické dokumentace vytvořené pomocí nástroje **Sphinx**. Dokumentaci lze sestavit lokálně na počítači s nainstalovaným Pythonem.
+
+Použité závislosti jsou uvedeny v souboru `doc_sphinx/requirements.txt`.
+
+### Instalace potřebných nástrojů
+
+Doporučená je instalace **Pythonu 3.12**. V kořenovém adresáři repozitáře otevřete PowerShell a postupujte následovně:
+
+1. **Vytvoření virtuálního prostředí:**
+
+   ```powershell
+   py -3.12 -m venv .venv
+   ```
+
+2. **Aktivace virtuálního prostředí:**
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+3. **Instalace potřebných knihoven:**
+
+   ```powershell
+   python -m pip install -r .\doc_sphinx\requirements.txt
+   ```
+
+### Sestavení HTML dokumentace
+
+Po instalaci závislostí spusťte v kořenovém adresáři repozitáře následující příkaz:
+
+```powershell
+sphinx-build -E -a -b html .\doc_sphinx\source .\doc_sphinx\build\html
+```
+
+Vygenerované HTML soubory budou uloženy do adresáře `doc_sphinx/build/html/`.
+
+Hlavní stránku dokumentace lze otevřít příkazem:
+
+```powershell
+Start-Process .\doc_sphinx\build\html\index.html
+```
+
+### Online dokumentace
+
+Dokumentace je automaticky sestavována a publikována prostřednictvím **GitHub Actions** při změnách ve větvi `main`.
+
+Veřejná verze dokumentace je dostupná na následujícím odkazu:
+
+[![Sphinx Documentation](https://img.shields.io/badge/Documentation-Sphinx-blue?logo=sphinx&logoColor=white)](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/)
+
+Případně lze otevřít přímo [FM Radio Receiver – Sphinx Documentation](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/).
+
 
 
 ## Testování
