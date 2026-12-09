@@ -109,32 +109,30 @@ hardware components.
      </video>
 
 
+
 Additional Instructions
 -----------------------
 
-Instructional videos are also available:
+Instructional videos are also available.
 
 Czech version
 ~~~~~~~~~~~~~
 
-.. raw:: html
-
-   <a href="https://youtu.be/ILbMItslnFw" target="_blank">
-      <img src="https://img.youtube.com/vi/ILbMItslnFw/hqdefault.jpg"
-           alt="Czech FM Radio Receiver tutorial"
-           style="width: 480px; max-width: 100%; height: auto;">
-   </a>
+.. image:: https://i.ytimg.com/vi/ILbMItslnFw/hqdefault.jpg
+   :target: https://youtu.be/ILbMItslnFw
+   :alt: Czech FM Radio Receiver tutorial
+   :width: 480px
+   :align: left
 
 Russian version
 ~~~~~~~~~~~~~~
 
-.. raw:: html
+.. image:: https://i.ytimg.com/vi/LVZH6REYgMs/hqdefault.jpg
+   :target: https://youtu.be/LVZH6REYgMs
+   :alt: Russian FM Radio Receiver tutorial
+   :width: 480px
+   :align: left
 
-   <a href="https://youtu.be/LVZH6REYgMs" target="_blank">
-      <img src="https://img.youtube.com/vi/LVZH6REYgMs/hqdefault.jpg"
-           alt="Russian FM Radio Receiver tutorial"
-           style="width: 480px; max-width: 100%; height: auto;">
-   </a>
 
 
 Testing Scope and Limitations
