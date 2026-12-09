@@ -1,3 +1,4 @@
+
 Controls and User Guide
 =======================
 
@@ -14,21 +15,21 @@ Primary Controls
    Overview of the radio control buttons.
 
 The ADKeyboard v3 is connected to ADC0 (GP26) and provides
-five buttons for controlling the radio.
+five buttons for controlling the main radio functions.
 
-+----------------+----------------+
-| Button         | Function       |
-+================+================+
-| Volume UP      | Increase volume|
-+----------------+----------------+
-| Volume DOWN    | Decrease volume|
-+----------------+----------------+
-| Station DOWN   | Seek down      |
-+----------------+----------------+
-| Station UP     | Seek up        |
-+----------------+----------------+
-| MUTE           | Toggle mute    |
-+----------------+----------------+
++--------------+--------------+----------------+
+| Button Color | Button       | Function       |
++==============+==============+================+
+| Yellow       | Volume UP    | Increase volume|
++--------------+--------------+----------------+
+| Red          | Volume DOWN  | Decrease volume|
++--------------+--------------+----------------+
+| Green        | Station UP   | Seek up        |
++--------------+--------------+----------------+
+| Blue         | Station DOWN | Seek down      |
++--------------+--------------+----------------+
+| Black        | MUTE         | Toggle mute    |
++--------------+--------------+----------------+
 
 Volume Control
 ~~~~~~~~~~~~~~
@@ -51,6 +52,9 @@ station seeking in the corresponding direction.
 The receiver searches for the next available FM station
 using the Si4703 tuner.
 
+The seeking operation may temporarily block the main program
+while the tuner searches for a station.
+
 Mute
 ~~~~
 
@@ -66,19 +70,22 @@ Preset Management
 Five additional GPIO buttons are used to navigate and manage
 the list of saved radio stations.
 
-+----------------+----------------+
-| Button         | Function       |
-+================+================+
-| List UP        | Move up        |
-+----------------+----------------+
-| List DOWN      | Move down      |
-+----------------+----------------+
-| BACK           | Exit browsing  |
-+----------------+----------------+
-| SAVE           | Save station   |
-+----------------+----------------+
-| CHOOSE         | Tune selection |
-+----------------+----------------+
+The buttons use active-low input signals with internal
+pull-up resistors.
+
++--------------+--------------+----------------+----------+
+| Button Color | Button       | Function       | GPIO Pin |
++==============+==============+================+==========+
+| Red          | List UP      | Move up        | GP3      |
++--------------+--------------+----------------+----------+
+| Yellow       | List DOWN    | Move down      | GP12     |
++--------------+--------------+----------------+----------+
+| Green        | BACK         | Exit browsing  | GP15     |
++--------------+--------------+----------------+----------+
+| Blue         | SAVE         | Save station   | GP14     |
++--------------+--------------+----------------+----------+
+| White        | CHOOSE       | Tune selection | GP13     |
++--------------+--------------+----------------+----------+
 
 Browsing Presets
 ~~~~~~~~~~~~~~~~
@@ -86,8 +93,8 @@ Browsing Presets
 List UP and List DOWN move through the saved station list.
 
 Browsing does not immediately change the currently received
-radio frequency. The selected preset is only displayed
-until the user confirms the selection.
+radio frequency. The selected preset is displayed until
+the user confirms the selection.
 
 Selecting a Station
 ~~~~~~~~~~~~~~~~~~~
@@ -96,7 +103,7 @@ Pressing CHOOSE tunes the radio to the currently selected
 preset station.
 
 Pressing BACK exits preset browsing and returns to the
-normal radio display.
+normal radio display without selecting a different station.
 
 Saving a Station
 ~~~~~~~~~~~~~~~~
@@ -114,7 +121,7 @@ If no RDS station name is available, the frequency
 is used as the station name.
 
 Presets are stored in RAM. Newly saved stations are lost
-when the device is restarted.
+when the device is restarted or powered off.
 
 Operating Notes
 ---------------
