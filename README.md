@@ -230,19 +230,22 @@ Zdrojový kód je rozdělen do samostatných souborů. Hlavní aplikační modul
 - **`main.py`** – Hlavní aplikační skript. Inicializuje displej, klávesnici a FM tuner, nastavuje výchozí frekvenci a hlasitost, zpracovává příkazy z tlačítek a aktualizuje údaje zobrazované na LCD. Obsahuje také hlavní provozní smyčku a správu seznamu předvoleb.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 80, "rankSpacing": 90, "curve": "linear"}, "themeVariables": {"fontSize": "16px"}}}%%
 flowchart TB
-    A["POČÁTEK<br/>Spuštění hlavní aplikace"] --> B["Inicializace periferií<br/>LCD, ADC0, GPIO, Si4703"]
-    B --> C["Inicializace tuneru<br/>Naladění 98,7 MHz<br/>Nastavení hlasitosti 8"]
-    C --> D["RADIO<br/>Běžný režim rádia"]
+    A["POČÁTEK<br/>Spuštění hlavní aplikace"]
+    B["Inicializace periferií<br/>LCD, ADC0, GPIO, Si4703"]
+    C["Inicializace tuneru<br/>Naladění 98,7 MHz<br/>Nastavení hlasitosti 8"]
+    D["RADIO<br/>Běžný režim rádia"]
+    E["BROWSE<br/>Procházení předvoleb"]
 
-    D -->|Volume UP / Volume DOWN| D
-    D -->|Station UP / Station DOWN| D
-    D -->|MUTE| D
-    D -->|List UP / List DOWN| E["BROWSE<br/>Procházení předvoleb"]
+    A --> B
+    B --> C
+    C --> D
 
-    E -->|List UP / List DOWN| E
-    E -->|SAVE| E
-    E -->|Volume / Station / MUTE| E
+    D -->|Volume UP / DOWN<br/>Station UP / DOWN<br/>MUTE| D
+    D -->|List UP / DOWN| E
+
+    E -->|List UP / DOWN<br/>SAVE<br/>Volume / Station / MUTE| E
     E -->|CHOOSE - přeladění na vybranou stanici| D
     E -->|BACK - návrat k naladěné stanici| D
 ```
