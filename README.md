@@ -584,6 +584,7 @@ _[`Rusky`](https://youtu.be/LVZH6REYgMs)_
 
 # Poster
 
+![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/FM_Radio_Poster_A2-1.jpg)
 
 # Požadavky
 
