@@ -196,6 +196,7 @@ flowchart TB
     D -->|Volume UP / Volume DOWN| D
     D -->|Station UP / Station DOWN| D
     D -->|MUTE| D
+    D -->|SAVE| D
     D -->|List UP / List DOWN| E["BROWSE<br/>Procházení předvoleb"]
 
     E -->|List UP / List DOWN| E
