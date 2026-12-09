@@ -646,7 +646,7 @@ Rozdělení ovládání mezi odporovou klávesnici a pět samostatných tlačít
 4. [si4703 Raspberry Pi GPIO Python Library](https://github.com/ryedwards/si4703RaspberryPi)
 
 
-### Jiné zdroje k projektu (později budou odstraněny)
+### Jiné zdroje k projektu
 1. [Gravity: Expansion Board for Raspberry Pi Pico / Pico 2](https://www.dfrobot.com/product-2393.html)
 2. [Si4703 FM Radio Receiver](https://pmdway.com/products/si4703-rds-fm-radio-tuner-evaluation-breakout-board?srsltid=AYCX9vKLGemZAaw2HZfW6TDdMDwJ-ylaad4x8F2DHs_wG2OiNv1dP0B4)
 3. [Graphic LCD 84x48 - Nokia 5110](https://naylampmechatronics.com/lcd-alfanumerico/989-display-lcd-nokia-5110.html)
