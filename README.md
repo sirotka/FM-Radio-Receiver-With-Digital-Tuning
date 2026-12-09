@@ -33,9 +33,6 @@ Cílem finálního zařízení je vytvořit plně funkční, stabilní a přenos
 ### Hierarchická struktura repozitáře
 
 ```text
-### Hierarchická struktura repozitáře
-
-```text
 FM-Radio-Receiver-With-Digital-Tuning/
 ├── .github/
 │   └── workflows/
