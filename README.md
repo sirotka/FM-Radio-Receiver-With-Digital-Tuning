@@ -673,6 +673,11 @@ Rozdělení ovládání mezi odporovou klávesnici a pět samostatných tlačít
 
 ![](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/blob/main/images/FM_Radio_Poster_A2-1.jpg)
 
+## Návrh 3D modelu
+
+Koncepční návrh pouzdra přenosného FM přijímače byl vytvořený v programu Blender na jehož model se můžete podívat [zde](https://github.com/sirotka/FM-Radio-Receiver-With-Digital-Tuning/tree/main/3D_model).
+
+
 ## Odkaz na dokumentaci
 
 [![Sphinx Documentation](https://img.shields.io/badge/Documentation-Sphinx-blue?logo=sphinx&logoColor=white)](https://sirotka.github.io/FM-Radio-Receiver-With-Digital-Tuning/)
